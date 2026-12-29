@@ -2,8 +2,8 @@
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>⚜️ 收藏清單 ⚜️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚜️ 收藏清單 ⚜️ V2.2</title>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
@@ -221,16 +221,34 @@
         
         .leaflet-popup-content-wrapper { border-radius: 12px; }
         .popup-img { width: 100%; height: 100px; object-fit: cover; border-radius: 8px; margin-bottom: 5px; cursor: pointer; }
+
+        /* V2.2 正式介面：保留原色調與卡片，將新增與編輯移至彈窗 */
+        .header-row {position:relative;margin-bottom:24px}.version-label{position:absolute;right:0;bottom:0;font-size:11px;color:#888;letter-spacing:0}
+        .filter-panel{padding:12px;background:var(--bg-panel);border-radius:19px;margin-bottom:20px;box-shadow:8px 8px 16px #00000018,-4px -4px 12px #fff;display:flex;flex-direction:column;gap:8px}
+        .tab-layer{display:flex;align-items:center;gap:9px;min-width:0}.tab-label{width:43px;flex-shrink:0;font-size:14px;color:#455464;font-weight:700;text-align:center}
+        .tab-list{display:flex;flex:1;min-width:0;gap:8px;overflow-x:auto;padding:4px 3px 6px;scrollbar-width:thin}.tab-choice{flex:1 0 auto;min-width:66px;white-space:nowrap;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;padding:9px 10px;height:auto;min-height:38px;font-size:14px;border-radius:12px;letter-spacing:0}
+        .tab-choice[aria-pressed=true]{background:var(--active-blue);box-shadow:inset 3px 3px 7px #a7b8c7,inset -3px -3px 7px #e2e8ef}.cat-layer .tab-choice{min-height:60px;min-width:70px}.cat-layer .cat-icon{width:23px;height:23px}
+        .legacy-search{display:flex;gap:8px;padding:3px;align-items:center}.legacy-search input{flex:1;min-width:0;height:42px}.legacy-search button{width:39px;flex:0 0 auto;padding:0;color:#68768a;font-size:16px;letter-spacing:0}.legacy-search button.active{background:var(--active-blue)}
+        .list-summary{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#777;margin:-5px 4px 10px}.sort-select{border:0;background:transparent;color:#777;font:inherit}
+        .grid-container{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:23px;overflow:visible;justify-items:stretch;scroll-snap-type:none}.card{width:100%;box-sizing:border-box;min-height:333px}.card-body{flex:none}.card-btn-row{justify-content:center}.card-title{cursor:pointer;max-height:none;overflow-wrap:anywhere;border:0;background:none;text-align:left;padding:0;font-family:inherit}.card-title:hover{text-decoration:underline}.card-feature{white-space:normal;overflow-wrap:anywhere}.card-meta-row{flex-wrap:wrap}.meta-box{width:auto;padding:4px 10px}.no-img-box{text-decoration:underline;color:#8492a1}
+        .grid-container.list-mode{grid-template-columns:1fr}.list-mode .card{min-height:0;display:flex;flex-direction:row;padding:10px;align-items:center;gap:12px}.list-mode .card-img-wrapper{width:115px;height:95px;flex-shrink:0;margin:0}.list-mode .card-body{flex:1;padding:0}.list-mode .card-meta-row{justify-content:flex-start}.list-mode .card-btn-row{justify-content:flex-start}
+        .fab-container{align-items:center;bottom:25px;right:25px;gap:14px}.fab-btn{width:48px;height:48px}.fab-add{width:63px;height:63px;background:var(--btn-add-bg);font-size:36px;line-height:1;color:white;font-weight:300}.fab-add:active{color:white;background:#5279b0}
+        #editor-backdrop{position:fixed;inset:0;background:#121f345e;backdrop-filter:blur(2px);z-index:2100}.form-panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(680px,calc(100% - 24px));max-height:92dvh;overflow:auto;box-sizing:border-box;margin:0;z-index:2200;padding:20px 24px}.form-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.form-header h2,.dialog-head h2{margin:0;font-size:21px}.close-form{background:#fff;border:0;border-radius:50%;width:34px;height:34px;font-size:24px;color:#657588;cursor:pointer;line-height:1}.form-panel .action-row{position:sticky;bottom:0;background:var(--bg-panel);padding:10px 0 0;z-index:1}.location-field{flex:1;min-width:0}.input-row-multi{align-items:flex-start}.place-select{display:flex;align-items:center;gap:7px}.place-select select{flex:1;min-width:0}.location-plus{width:40px;font-size:20px;padding:0;flex:0 0 auto}.custom-place{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.custom-place input{flex:1 1 100%}.custom-place button{font-size:13px;height:33px;letter-spacing:0}
+        .upload-line{display:flex;gap:8px;margin-top:8px;align-items:center}.upload-line button,.upload-button{height:34px;font-size:13px;letter-spacing:0}.upload-button input[type=file]{display:none}.upload-button{cursor:pointer}.coord-details{margin:0 0 15px;color:#657588;font-size:14px}.coord-details summary{cursor:pointer}.coord-details .input-row-multi{margin-top:9px}
+        .small-dialog{background:var(--bg-panel);border:0;border-radius:20px;width:min(620px,calc(100% - 28px));box-sizing:border-box;padding:0;color:var(--text-main);box-shadow:0 14px 60px #0004;max-height:91dvh;overflow:auto}.small-dialog::backdrop{background:#121f345e;backdrop-filter:blur(2px)}.dialog-head{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid #ddd}.settings-body{padding:20px 22px}.settings-body h3{margin:0 0 7px}.settings-body p{font-size:14px;color:#56616e;margin:5px 0 12px}.settings-body small{font-size:12px;color:#6a7280;display:block;margin-top:8px}.settings-body hr{border:0;border-top:1px solid #d1d1d1;margin:20px 0}.settings-body .action-row{margin-top:10px;flex-wrap:wrap}.settings-body .action-row button{height:40px;letter-spacing:0}.import-button{width:max-content;margin-top:12px;padding:0 12px}.security-note{margin-top:20px!important}.settings-body dt{font-style:normal;color:#6e7780;font-size:13px}.settings-body dd{margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}.settings-body a{color:var(--color-primary)}.settings-body img{width:100%;max-height:220px;object-fit:contain;border-radius:14px}.empty-state{grid-column:1/-1;text-align:center;color:#777;padding:35px 5px}.map-link{display:inline-flex;text-decoration:none}
+        @media(max-width:650px){body{padding:12px 10px 120px}.header-row{margin-bottom:14px}.filter-panel{padding:9px 7px;gap:5px}.tab-label{width:35px;font-size:12px}.tab-list{gap:6px}.tab-choice{font-size:12px;min-width:65px;padding:8px 9px}.cat-layer .tab-choice{min-height:54px}.cat-layer .cat-icon{width:20px;height:20px}.legacy-search{gap:5px}.legacy-search button{width:32px;font-size:14px}.grid-container{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.card{min-height:240px;padding-bottom:10px;border-radius:17px}.card-img-wrapper{height:104px;margin-top:10px;border-radius:12px}.card-body{padding:8px 10px 0}.card-title{font-size:15px}.card-feature{font-size:12px}.card-meta-row{gap:4px;margin:0 0 5px}.meta-box{font-size:10px;padding:4px 6px}.card-btn-row{gap:5px;margin-top:7px}.btn-mini{padding:6px 8px;font-size:11px}.btn-del{margin-left:0}.fab-container{right:12px;bottom:18px;gap:11px}.fab-btn{width:42px;height:42px}.fab-add{width:55px;height:55px;font-size:31px}.form-panel{padding:15px}.category-group{gap:5px}.cat-btn-layout{min-height:52px}.cat-icon{width:21px;height:21px}.location-plus{width:32px}.list-mode .card-img-wrapper{width:80px;height:78px}.list-mode .card{padding:8px}}
+        @media(min-width:651px) and (max-width:850px){.grid-container{grid-template-columns:repeat(2,minmax(0,1fr))}}
     </style>
 </head>
 <body>
 
     <div class="header-row">
-        <h1>⚜️ 收藏清單 ⚜️</h1>
+        <h1>⚜️ 收藏清單 ⚜️</h1><span class="version-label">V2.2</span>
     </div>
 
     <!-- 新增資料面板 -->
-    <div id="section-add" class="panel-container">
+    <div id="section-add" class="panel-container hidden form-panel" role="dialog" aria-modal="true" aria-labelledby="add-heading">
+        <div class="form-header"><h2 id="add-heading">新增收藏</h2><button class="close-form" onclick="closeEditor()" aria-label="關閉">×</button></div>
         <div class="search-container">
             <div style="display:flex; gap:10px;">
                 <input type="text" id="add-link-fetch" class="sunken-input" placeholder="🔗 貼上網址或地圖連結 / 或輸入關鍵字">
@@ -270,23 +288,24 @@
         <div class="input-group">
             <span class="input-label">圖片網址</span>
             <input type="text" id="add-img" class="sunken-input" placeholder="圖片連結" oninput="updatePreview('add')">
+            <div class="upload-line"><label class="convex-btn upload-button">上傳封面<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onchange="uploadCover('add',this)" /></label><button class="convex-btn" onclick="document.getElementById('add-img').value='';updatePreview('add')">移除封面</button></div>
             <div id="box-preview-add" class="img-preview-box">
                 <img id="preview-add" src="" class="img-preview-content">
             </div>
         </div>
 
         <div class="input-row-multi">
-            <div class="input-group" style="width: 30%;">
+            <div class="input-group location-field">
                 <span class="input-label">國家</span>
-                <select id="add-country" class="sunken-input" onchange="checkCustomCountry('add')"></select>
-                <input type="text" id="add-country-custom" class="sunken-input hidden" placeholder="自訂(5字內)" maxlength="5" onblur="confirmCustomCountry('add')">
+                <div class="place-select"><select id="add-country" aria-label="國家" class="sunken-input" onchange="checkCustomCountry('add')"></select><button class="convex-btn location-plus" aria-label="新增國家" onclick="openLocationInput('add','country')">＋</button></div>
+                <div class="custom-place hidden" id="add-country-inline"><input type="text" id="add-country-custom" aria-label="輸入新國家" class="sunken-input" placeholder="輸入新國家" maxlength="60"><button class="convex-btn" onclick="confirmCustomCountry('add')">加入</button><button class="convex-btn" onclick="cancelLocationInput('add','country')">取消</button></div>
             </div>
-            <div class="input-group" style="width: 30%;">
-                <span class="input-label">都市</span>
-                <select id="add-city" class="sunken-input" onchange="checkCustomCity('add')"></select>
-                <input type="text" id="add-city-custom" class="sunken-input hidden" placeholder="自訂(3字內)" maxlength="3" onblur="confirmCustomCity('add')">
+            <div class="input-group location-field">
+                <span class="input-label">都市／縣市</span>
+                <div class="place-select"><select id="add-city" aria-label="都市／縣市" class="sunken-input" onchange="checkCustomCity('add')"></select><button class="convex-btn location-plus" aria-label="新增都市／縣市" onclick="openLocationInput('add','city')">＋</button></div>
+                <div class="custom-place hidden" id="add-city-inline"><input type="text" id="add-city-custom" aria-label="輸入新都市／縣市" class="sunken-input" placeholder="輸入新都市／縣市" maxlength="60"><button class="convex-btn" onclick="confirmCustomCity('add')">加入</button><button class="convex-btn" onclick="cancelLocationInput('add','city')">取消</button></div>
             </div>
-            <div class="input-group" style="width: 40%;">
+            <div class="input-group hidden" style="width: 40%;">
                 <span class="input-label">平台</span>
                 <div class="platform-wrapper">
                     <select id="add-platform" class="sunken-input platform-select" onchange="toggleOtherInput('add')">
@@ -307,6 +326,7 @@
             <span class="input-label">詳細地址</span>
             <input type="text" id="add-loc" class="sunken-input" placeholder="📍 地址或 Google Maps 連結">
         </div>
+        <details class="coord-details" id="add-coord-details"><summary>地圖座標（選填）</summary><div class="input-row-multi"><div class="input-group location-field"><label class="input-label" for="add-lat">緯度</label><input type="number" class="sunken-input" id="add-lat" min="-90" max="90" step="any" placeholder="25.0589"></div><div class="input-group location-field"><label class="input-label" for="add-lng">經度</label><input type="number" class="sunken-input" id="add-lng" min="-180" max="180" step="any" placeholder="121.6176"></div></div></details>
 
         <div class="input-group">
             <span class="input-label">參考網址</span>
@@ -330,7 +350,8 @@
     </div>
 
     <!-- 編輯面板 -->
-    <div id="section-edit" class="panel-container hidden">
+    <div id="section-edit" class="panel-container hidden form-panel" role="dialog" aria-modal="true" aria-labelledby="edit-heading">
+        <div class="form-header"><h2 id="edit-heading">編輯收藏</h2><button class="close-form" onclick="closeEditor()" aria-label="關閉">×</button></div>
         <input type="hidden" id="edit-id">
         
         <div class="search-container">
@@ -372,23 +393,24 @@
         <div class="input-group">
             <span class="input-label">圖片網址</span>
             <input type="text" id="edit-img" class="sunken-input" placeholder="連結" oninput="updatePreview('edit')">
+            <div class="upload-line"><label class="convex-btn upload-button">上傳封面<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onchange="uploadCover('edit',this)" /></label><button class="convex-btn" onclick="document.getElementById('edit-img').value='';updatePreview('edit')">移除封面</button></div>
             <div id="box-preview-edit" class="img-preview-box">
                 <img id="preview-edit" src="" class="img-preview-content">
             </div>
         </div>
 
         <div class="input-row-multi">
-            <div class="input-group" style="width: 30%;">
+            <div class="input-group location-field">
                 <span class="input-label">國家</span>
-                <select id="edit-country" class="sunken-input" onchange="checkCustomCountry('edit')"></select>
-                <input type="text" id="edit-country-custom" class="sunken-input hidden" placeholder="自訂(5字內)" maxlength="5" onblur="confirmCustomCountry('edit')">
+                <div class="place-select"><select id="edit-country" aria-label="國家" class="sunken-input" onchange="checkCustomCountry('edit')"></select><button class="convex-btn location-plus" aria-label="新增國家" onclick="openLocationInput('edit','country')">＋</button></div>
+                <div class="custom-place hidden" id="edit-country-inline"><input type="text" id="edit-country-custom" aria-label="輸入新國家" class="sunken-input" placeholder="輸入新國家" maxlength="60"><button class="convex-btn" onclick="confirmCustomCountry('edit')">加入</button><button class="convex-btn" onclick="cancelLocationInput('edit','country')">取消</button></div>
             </div>
-            <div class="input-group" style="width: 30%;">
-                <span class="input-label">都市</span>
-                <select id="edit-city" class="sunken-input" onchange="checkCustomCity('edit')"></select>
-                <input type="text" id="edit-city-custom" class="sunken-input hidden" placeholder="自訂(3字內)" maxlength="3" onblur="confirmCustomCity('edit')">
+            <div class="input-group location-field">
+                <span class="input-label">都市／縣市</span>
+                <div class="place-select"><select id="edit-city" aria-label="都市／縣市" class="sunken-input" onchange="checkCustomCity('edit')"></select><button class="convex-btn location-plus" aria-label="新增都市／縣市" onclick="openLocationInput('edit','city')">＋</button></div>
+                <div class="custom-place hidden" id="edit-city-inline"><input type="text" id="edit-city-custom" aria-label="輸入新都市／縣市" class="sunken-input" placeholder="輸入新都市／縣市" maxlength="60"><button class="convex-btn" onclick="confirmCustomCity('edit')">加入</button><button class="convex-btn" onclick="cancelLocationInput('edit','city')">取消</button></div>
             </div>
-            <div class="input-group" style="width: 40%;">
+            <div class="input-group hidden" style="width: 40%;">
                 <span class="input-label">平台</span>
                 <div class="platform-wrapper">
                     <select id="edit-platform" class="sunken-input platform-select" onchange="toggleOtherInput('edit')">
@@ -409,6 +431,7 @@
             <span class="input-label">詳細地址</span>
             <input type="text" id="edit-loc" class="sunken-input" placeholder="📍 地址或 Google Maps 連結">
         </div>
+        <details class="coord-details" id="edit-coord-details"><summary>地圖座標（選填）</summary><div class="input-row-multi"><div class="input-group location-field"><label class="input-label" for="edit-lat">緯度</label><input type="number" class="sunken-input" id="edit-lat" min="-90" max="90" step="any" placeholder="25.0589"></div><div class="input-group location-field"><label class="input-label" for="edit-lng">經度</label><input type="number" class="sunken-input" id="edit-lng" min="-180" max="180" step="any" placeholder="121.6176"></div></div></details>
 
         <div class="input-group">
             <span class="input-label">參考網址</span>
@@ -427,36 +450,22 @@
 
         <div class="action-row">
             <button class="convex-btn action-btn-edit" onclick="executeUpdate()">確認修改</button>
-            <button class="convex-btn action-btn-reset" onclick="switchToAddMode()">取消</button>
+            <button class="convex-btn action-btn-reset" onclick="closeEditor()">取消</button>
         </div>
     </div>
 
-    <!-- 篩選列：多選 Checkbox 系統 -->
-    <div class="filter-wrapper">
-        <input type="text" id="filter-keyword" class="filter-search-box" placeholder="搜尋" oninput="applyFilter()">
-        
-        <div class="filter-select-container">
-            <div class="ms-container">
-                <div class="ms-btn" onclick="toggleMs('cat')"><span id="lbl-cat">所有類別</span> ▾</div>
-                <div class="ms-dropdown" id="drop-cat"></div>
-            </div>
-            <div class="ms-container">
-                <div class="ms-btn" onclick="toggleMs('country')"><span id="lbl-country">所有國家</span> ▾</div>
-                <div class="ms-dropdown" id="drop-country"></div>
-            </div>
-            <div class="ms-container">
-                <div class="ms-btn" onclick="toggleMs('city')"><span id="lbl-city">所有都市</span> ▾</div>
-                <div class="ms-dropdown" id="drop-city"></div>
-            </div>
-            <div class="ms-container">
-                <div class="ms-btn" onclick="toggleMs('plat')"><span id="lbl-plat">所有平台</span> ▾</div>
-                <div class="ms-dropdown" id="drop-plat"></div>
-            </div>
-        </div>
 
-        <button class="filter-reset-btn btn-danger-style" onclick="resetFilter()">↺</button>
+    <div class="filter-panel" aria-label="篩選收藏">
+        <div class="tab-layer"><span class="tab-label">國家</span><div class="tab-list" id="tabs-country" role="group" aria-label="國家篩選"></div></div>
+        <div class="tab-layer"><span class="tab-label">都市</span><div class="tab-list" id="tabs-city" role="group" aria-label="都市篩選"></div></div>
+        <div class="tab-layer cat-layer"><span class="tab-label">類別</span><div class="tab-list" id="tabs-cat" role="group" aria-label="類別篩選"></div></div>
+        <div class="legacy-search"><input type="search" id="filter-keyword" class="sunken-input" placeholder="搜尋名稱、地點、備註" aria-label="搜尋收藏" oninput="applyFilter()">
+        <button class="convex-btn" id="favorite-filter" onclick="toggleFavoriteFilter()" title="最愛" aria-label="最愛">♡</button>
+        <button class="convex-btn" id="layout-toggle" onclick="toggleLayout()" title="切換卡片／清單" aria-label="切換卡片／清單">☰</button>
+        <button class="convex-btn" onclick="resetFilter()" title="清除篩選" aria-label="清除篩選">↺</button></div>
     </div>
-
+    <div class="list-summary"><span id="result-count"></span><select class="sort-select" id="sort-select" aria-label="排序" onchange="applyFilter()"><option value="new">最近新增</option><option value="old">最早新增</option><option value="name">名稱排序</option><option value="fav">最愛優先</option></select></div>
+    <div id="editor-backdrop" class="hidden" onclick="closeEditor()"></div>
     <div id="incomplete-banner" style="display:none"></div>
     <!-- 卡片顯示區 -->
     <div id="card-area" class="grid-container">
@@ -465,15 +474,18 @@
 
     <!-- 懸浮按鈕：Map & 回頂部 -->
     <div class="fab-container">
-        <!-- 開啟內建地圖總覽 -->
-        <button class="fab-btn" onclick="showMap()" title="開啟總覽地圖">
+        <button class="fab-btn fab-add" onclick="switchToAddMode()" aria-label="新增產品" title="新增產品">＋</button>
+        <button class="fab-btn" onclick="showMap()" aria-label="地圖" title="開啟總覽地圖">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
         </button>
-        <button class="fab-btn hidden" id="go-top-btn" onclick="scrollToTop()">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/></svg>
-        </button>
+        <button class="fab-btn" onclick="openSettings()" aria-label="設定" title="設定"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:var(--color-primary);stroke-width:1.8"><path d="M10 3h4l.7 2.4 2.2 1.3 2.4-.6 2 3.5-1.7 1.8v2.5l1.7 1.8-2 3.5-2.4-.6-2.2 1.3L14 22h-4l-.7-2.1-2.2-1.3-2.4.6-2-3.5 1.7-1.8v-2.5L2.7 9.6l2-3.5 2.4.6 2.2-1.3z" stroke-linejoin="round"/><circle cx="12" cy="12.3" r="3.1"/></svg></button>
     </div>
-
+    <dialog id="settings-dialog" class="small-dialog"><div class="dialog-head"><h2>設定</h2><button class="close-form" onclick="document.getElementById('settings-dialog').close()" aria-label="關閉">×</button></div>
+    <div class="settings-body"><h3>Gemini 網址抓取</h3><p id="gemini-status">尚未設定</p><label class="input-label" for="gemini-setting">Gemini API Key（不顯示原金鑰）</label><input id="gemini-setting" class="sunken-input" type="password" placeholder="輸入新的金鑰" autocomplete="off"><div class="action-row"><button class="convex-btn" onclick="saveGeminiKey()">儲存金鑰</button><button class="convex-btn" onclick="clearGeminiKey()">清除金鑰</button></div><small>金鑰仍保存在此瀏覽器，請勿在共用裝置儲存。</small>
+    <hr><h3>資料備份</h3><p>備份現有正式收藏，不會修改資料庫。</p><div class="action-row"><button class="convex-btn" onclick="exportBackup('json')">下載 JSON</button><button class="convex-btn" onclick="exportBackup('csv')">下載 CSV</button></div>
+    <label class="convex-btn upload-button import-button">匯入正式版 JSON 備份<input type="file" accept=".json,application/json" onchange="importBackup(this)"></label><small>只加入缺少的收藏，不覆蓋現有資料；不接受測試版資料。</small>
+    <hr><h3>地圖</h3><button class="convex-btn" onclick="clearGeoCache()">清除本機座標快取</button><p class="security-note">原正式網站的雲端資料與存取權限維持原設定。V2.2 不含測試資料。</p></div></dialog>
+    <dialog id="detail-dialog" class="small-dialog"><div class="dialog-head"><h2 id="detail-title">收藏詳細</h2><button class="close-form" onclick="document.getElementById('detail-dialog').close()" aria-label="關閉">×</button></div><div class="settings-body" id="detail-body"></div></dialog>
     <!-- 地圖彈窗 -->
     <div id="map-overlay">
         <div id="map-header">
@@ -510,6 +522,7 @@
             loadCustomLocations();
             initCountrySelect('add');
             initCountrySelect('edit');
+            updateCityOptions('add');updateCityOptions('edit');
             fetchItems();
 
             // 🌟 擴充功能專用：自動擷取 URL
@@ -531,163 +544,43 @@
             }
         });
 
+
+        const validPlace = v => typeof v === 'string' && v.trim() && v.length <= 60 && !['__proto__','constructor','prototype',CUSTOM_CITY_VALUE,DELETE_CUSTOM_VALUE].includes(v);
         function loadCustomLocations() {
-            const saved = localStorage.getItem('customLocations');
-            if (saved) {
-                try {
-                    const parsed = JSON.parse(saved);
-                    for (const country in parsed) {
-                        if (!locationData[country]) {
-                            locationData[country] = parsed[country];
-                        } else {
-                            parsed[country].forEach(city => {
-                                if (!locationData[country].includes(city)) locationData[country].push(city);
-                            });
-                        }
-                    }
-                } catch(e) {}
-            }
+            try { const parsed=JSON.parse(localStorage.getItem('customLocations')||'{}');
+                for(const [c,cs] of Object.entries(parsed)){if(!validPlace(c)||!Array.isArray(cs))continue;if(!Object.hasOwn(locationData,c))locationData[c]=[];for(const city of cs)if(validPlace(city)&&!locationData[c].includes(city))locationData[c].push(city)}
+            } catch(e){}
         }
-
-        function saveCustomLocations() {
-            localStorage.setItem('customLocations', JSON.stringify(locationData));
+        function saveCustomLocations(){try{localStorage.setItem('customLocations',JSON.stringify(locationData))}catch(e){alert('瀏覽器儲存空間不足，新增選項本次仍可使用')}}
+        function ensurePlace(country,city){if(!validPlace(country))return;if(!Object.hasOwn(locationData,country))locationData[country]=[];if(validPlace(city)&&!locationData[country].includes(city))locationData[country].push(city)}
+        function addOption(select,value,label){const opt=document.createElement('option');opt.value=value;opt.textContent=label;select.append(opt)}
+        function initCountrySelect(mode,selectedCountry=''){
+            const select=document.getElementById(mode+'-country');select.replaceChildren();addOption(select,'','請選擇國家');
+            if(validPlace(selectedCountry))ensurePlace(selectedCountry);
+            for(const c of Object.keys(locationData))addOption(select,c,c);
+            select.value=selectedCountry||'';
         }
-
-        function initCountrySelect(mode, selectedCountry = null) {
-            const select = document.getElementById(`${mode}-country`);
-            select.innerHTML = `<option value="">請選擇</option>`;
-            for (const country in locationData) {
-                select.innerHTML += `<option value="${country}">${country}</option>`;
-            }
-            select.innerHTML += `<option value="${CUSTOM_CITY_VALUE}">➕ 自訂...</option>`;
-            select.innerHTML += `<option value="${DELETE_CUSTOM_VALUE}">➖ 刪除自訂...</option>`;
-
-            if (selectedCountry) {
-                if(!locationData[selectedCountry] && selectedCountry !== CUSTOM_CITY_VALUE && selectedCountry !== DELETE_CUSTOM_VALUE) {
-                    select.innerHTML = select.innerHTML.replace(`<option value="${CUSTOM_CITY_VALUE}">`, `<option value="${selectedCountry}">${selectedCountry}</option><option value="${CUSTOM_CITY_VALUE}">`);
-                }
-                select.value = selectedCountry;
-            }
+        function updateCityOptions(mode,selectedCity=''){
+            const c=document.getElementById(mode+'-country').value,select=document.getElementById(mode+'-city');select.replaceChildren();addOption(select,'',c?'請選擇都市／縣市':'請先選擇國家');
+            if(validPlace(c)){ensurePlace(c,selectedCity);for(const city of locationData[c])addOption(select,city,city)}
+            else if(validPlace(selectedCity))addOption(select,selectedCity,selectedCity);
+            select.value=selectedCity||'';select.disabled=!c;const plus=document.querySelector('#section-'+mode+' .location-field:nth-child(2) .location-plus');if(plus)plus.disabled=!c;cancelLocationInput(mode,'city');
         }
-
-        function checkCustomCountry(mode) {
-            const select = document.getElementById(`${mode}-country`);
-            const input = document.getElementById(`${mode}-country-custom`);
-            if (select.value === CUSTOM_CITY_VALUE) {
-                select.classList.add("hidden");
-                input.classList.remove("hidden");
-                input.focus();
-            } else if (select.value === DELETE_CUSTOM_VALUE) {
-                const toDel = prompt("請輸入要刪除的「自訂國家」名稱：\n(預設國家無法刪除)");
-                if (toDel) {
-                    if (locationData[toDel] && !DEFAULT_COUNTRIES.includes(toDel)) {
-                        delete locationData[toDel];
-                        saveCustomLocations();
-                        alert(`已刪除自訂國家: ${toDel}`);
-                    } else {
-                        alert("找不到該國家，或屬於預設國家無法刪除。");
-                    }
-                }
-                initCountrySelect(mode);
-                updateCityOptions(mode);
-            } else {
-                updateCityOptions(mode);
-            }
+        function openLocationInput(mode,field){
+            if(field==='city'&&!document.getElementById(mode+'-country').value){alert('請先選擇國家');return}
+            document.getElementById(mode+'-'+field+'-inline').classList.remove('hidden');const input=document.getElementById(mode+'-'+field+'-custom');input.value='';input.focus();
         }
-
-        function confirmCustomCountry(mode) {
-            const select = document.getElementById(`${mode}-country`);
-            const input = document.getElementById(`${mode}-country-custom`);
-            const newVal = input.value.trim();
-
-            if (newVal) {
-                if (!locationData[newVal]) {
-                    locationData[newVal] = [];
-                    saveCustomLocations();
-                }
-                initCountrySelect('add', mode === 'add' ? newVal : document.getElementById('add-country').value);
-                initCountrySelect('edit', mode === 'edit' ? newVal : document.getElementById('edit-country').value);
-                updateCityOptions(mode);
-            } else {
-                select.value = "";
-                updateCityOptions(mode);
-            }
-            input.classList.add("hidden");
-            select.classList.remove("hidden");
-            input.value = "";
+        function cancelLocationInput(mode,field){document.getElementById(mode+'-'+field+'-inline').classList.add('hidden');document.getElementById(mode+'-'+field+'-custom').value=''}
+        function checkCustomCountry(mode){updateCityOptions(mode)}
+        function checkCustomCity(mode){}
+        function confirmCustomCountry(mode){
+            const v=document.getElementById(mode+'-country-custom').value.trim();if(!validPlace(v)){alert('請輸入有效的國家名稱');return}
+            ensurePlace(v);saveCustomLocations();const other=mode==='add'?'edit':'add',old=document.getElementById(other+'-country').value;initCountrySelect(other,old);initCountrySelect(mode,v);updateCityOptions(mode);cancelLocationInput(mode,'country')
         }
-
-        function updateCityOptions(mode, selectedCity = null) {
-            const country = document.getElementById(`${mode}-country`).value;
-            const citySelect = document.getElementById(`${mode}-city`);
-            
-            citySelect.innerHTML = `<option value="">   </option>`; 
-
-            if (country && locationData[country]) {
-                locationData[country].forEach(city => {
-                    citySelect.innerHTML += `<option value="${city}">${city}</option>`;
-                });
-                citySelect.innerHTML += `<option value="${CUSTOM_CITY_VALUE}">➕ 自訂...</option>`;
-                citySelect.innerHTML += `<option value="${DELETE_CUSTOM_VALUE}">➖ 刪除自訂...</option>`;
-            }
-
-            if (selectedCity && selectedCity !== CUSTOM_CITY_VALUE && selectedCity !== DELETE_CUSTOM_VALUE) {
-                if (country && locationData[country] && !locationData[country].includes(selectedCity)) {
-                     const opt = document.createElement("option");
-                     opt.value = selectedCity; opt.text = selectedCity;
-                     citySelect.add(opt, citySelect.options[1]); 
-                }
-                citySelect.value = selectedCity;
-            }
+        function confirmCustomCity(mode){
+            const country=document.getElementById(mode+'-country').value,v=document.getElementById(mode+'-city-custom').value.trim();if(!validPlace(country)||!validPlace(v)){alert('請先選擇國家並輸入有效的都市名稱');return}
+            ensurePlace(country,v);saveCustomLocations();updateCityOptions(mode,v);cancelLocationInput(mode,'city')
         }
-
-        function checkCustomCity(mode) {
-            const select = document.getElementById(`${mode}-city`);
-            const input = document.getElementById(`${mode}-city-custom`);
-            if (select.value === CUSTOM_CITY_VALUE) {
-                select.classList.add("hidden");
-                input.classList.remove("hidden");
-                input.focus();
-            } else if (select.value === DELETE_CUSTOM_VALUE) {
-                const country = document.getElementById(`${mode}-country`).value;
-                if(!country) return alert("請先選擇國家");
-                const toDel = prompt(`請輸入要從「${country}」中刪除的「自訂都市」名稱：`);
-                if (toDel) {
-                    const idx = locationData[country].indexOf(toDel);
-                    if (idx > -1) {
-                        locationData[country].splice(idx, 1);
-                        saveCustomLocations();
-                        alert(`已刪除: ${toDel}`);
-                    } else { alert("找不到該都市。"); }
-                }
-                updateCityOptions(mode);
-            }
-        }
-
-        function confirmCustomCity(mode) {
-            const select = document.getElementById(`${mode}-city`);
-            const input = document.getElementById(`${mode}-city-custom`);
-            const newVal = input.value.trim();
-            const country = document.getElementById(`${mode}-country`).value;
-
-            if (newVal && country && country !== CUSTOM_CITY_VALUE) {
-                if (!locationData[country].includes(newVal)) {
-                    locationData[country].push(newVal);
-                    saveCustomLocations();
-                }
-                updateCityOptions(mode, newVal);
-            } else if (newVal && !country) {
-                const opt = document.createElement("option");
-                opt.value = newVal; opt.text = newVal;
-                select.add(opt, select.options[1]);
-                select.value = newVal;
-            } else { select.value = ""; }
-
-            input.classList.add("hidden");
-            select.classList.remove("hidden");
-            input.value = "";
-        }
-
         function toggleOtherInput(mode) {
             const select = document.getElementById(`${mode}-platform`);
             const otherInput = document.getElementById(`${mode}-platform-other`);
@@ -697,23 +590,28 @@
 
         function selectCategory(mode, value, btnElement) {
             document.getElementById(`${mode}-category`).value = value;
-            document.querySelectorAll(`.cat-btn-${mode}`).forEach(b => b.classList.remove('active'));
-            btnElement.classList.add('active');
+            document.querySelectorAll(`.cat-btn-${mode}`).forEach(b => {b.classList.remove('active');b.setAttribute('aria-pressed','false')});
+            btnElement.classList.add('active');btnElement.setAttribute('aria-pressed','true');
         }
 
-        function switchToAddMode() {
-            document.getElementById('section-add').classList.remove('hidden');
-            document.getElementById('section-edit').classList.add('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
 
+        function closeEditor(){
+            for(const mode of ['add','edit'])document.getElementById('section-'+mode).classList.add('hidden');
+            document.getElementById('editor-backdrop').classList.add('hidden');document.body.style.overflow='';
+        }
+        function showEditor(mode){
+            closeEditor();document.getElementById('section-'+mode).classList.remove('hidden');document.getElementById('editor-backdrop').classList.remove('hidden');document.body.style.overflow='hidden';document.getElementById('section-'+mode).scrollTop=0;
+        }
+        function switchToAddMode(){resetForm('add');showEditor('add')}
+        document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('editor-backdrop').classList.contains('hidden'))closeEditor();if(e.key==='Enter'&&e.target.id.endsWith('-country-custom')){e.preventDefault();confirmCustomCountry(e.target.id.split('-')[0])}if(e.key==='Enter'&&e.target.id.endsWith('-city-custom')){e.preventDefault();confirmCustomCity(e.target.id.split('-')[0])}})
         function resetForm(mode) {
             if(mode === 'add') {
                 document.getElementById('add-link-fetch').value = ''; 
                 document.getElementById('add-title').value = '';
                 document.getElementById('add-feature').value = '';
                 document.getElementById('add-img').value = '';
-                document.getElementById('add-country').value = '';
+                cancelLocationInput('add','country');cancelLocationInput('add','city');document.getElementById('add-country').value = '';
+                document.getElementById('add-lat').value='';document.getElementById('add-lng').value='';document.getElementById('add-coord-details').open=false;
                 updateCityOptions('add'); 
                 document.getElementById('add-platform').value = '';
                 document.getElementById('add-platform-other').value = '';
@@ -730,14 +628,13 @@
             const item = allItems.find(i => i.id == id);
             if (!item) return alert('讀取資料錯誤');
             
-            document.getElementById('section-add').classList.add('hidden');
-            document.getElementById('section-edit').classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showEditor('edit');cancelLocationInput('edit','country');cancelLocationInput('edit','city');
 
             document.getElementById('edit-id').value = item.id;
             document.getElementById('edit-title').value = item.title;
             document.getElementById('edit-img').value = item.image_url;
-            document.getElementById('edit-loc').value = item.location;
+            document.getElementById('edit-loc').value = item.location||'';
+            const xy=readCoords(item._extra?.Coords)||coordsFromUrl(item.location);document.getElementById('edit-lat').value=xy?xy.lat:'';document.getElementById('edit-lng').value=xy?xy.lon:'';document.getElementById('edit-coord-details').open=!!xy;
             
             let desc = item.description || "";
             let refUrl = "", country = "", city = "", feature = "", platform = "";
@@ -760,14 +657,10 @@
 
             document.getElementById('edit-link-fetch').value = ""; 
             
-            if (country && !locationData[country]) {
-                locationData[country] = []; saveCustomLocations(); initCountrySelect('add');
-            }
+            if(validPlace(country)){ensurePlace(country,city);initCountrySelect('add',document.getElementById('add-country').value);}
             initCountrySelect('edit', country);
             
-            if (country && city && !locationData[country].includes(city)) {
-                locationData[country].push(city); saveCustomLocations();
-            }
+            
             updateCityOptions('edit', city); 
 
             desc = stripExtraTags(desc).desc;
@@ -794,17 +687,17 @@
             const url = document.getElementById(`${mode}-img`).value;
             const img = document.getElementById(`preview-${mode}`);
             const box = document.getElementById(`box-preview-${mode}`);
-            if(url) { img.src = url; box.classList.add('has-img'); } 
+            if(isImageUrl(url)) { img.src = url; box.classList.add('has-img'); } 
             else { img.src = ""; box.classList.remove('has-img'); }
         }
 
         function openMapDirect(loc, city) {
             if (!loc && !city) return alert('無地址資料');
             if (loc && loc.startsWith('http')) {
-                window.open(loc, '_blank');
+                window.open(loc, '_blank','noopener');
             } else {
                 const query = city ? city + " " + loc : loc;
-                window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`, '_blank');
+                window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`, '_blank','noopener');
             }
         }
 
@@ -820,7 +713,7 @@
 
 
         // 回到第一批排版：隱藏第二/三批寫入的狀態/優先/價格/標籤標記，編輯儲存時原樣保留不遺失
-        const EXTRA_TAGS=['Status','Prio','Price','Cur','Tags'];
+        const EXTRA_TAGS=['Status','Prio','Price','Cur','Tags','Coords'];
         function stripExtraTags(desc){
             const extra={};
             EXTRA_TAGS.forEach(k=>{
@@ -844,15 +737,16 @@
             const title=g('title').value.trim();
             if(!title){ alert('請輸入主題名稱（必填）'); g('title').focus(); return null; }
             let image=g('img').value.trim(), ref=g('ref-url').value.trim(), loc=g('loc').value.trim();
-            if(image && !isHttpUrl(image)){ alert('圖片網址格式不正確，請填 http/https 開頭的網址，或清空'); g('img').focus(); return null; }
-            if(ref && !isHttpUrl(ref)){ alert('參考網址格式不正確，請填 http/https 開頭的網址，或清空'); g('ref-url').focus(); return null; }
+            if(image && !isImageUrl(image)){ alert('圖片網址格式不正確，請填 http/https 網址、上傳圖片，或清空'); g('img').focus(); return null; }
+            if(ref && !isHttpUrl(ref)){ alert('參考網址格式不正確，請填 http/https 網址、上傳圖片，或清空'); g('ref-url').focus(); return null; }
             if(loc && isHttpUrl(loc) && !isMapsUrl(loc)){
                 if(!ref){ ref=loc; g('ref-url').value=loc; loc=''; g('loc').value='';
                     alert('詳細地址欄貼的是一般網址，已自動移到「參考網址」，地址欄已清空。'); }
                 else { alert('詳細地址欄是一般網址，但參考網址已有值，未覆蓋。請確認後手動調整（Google Maps 連結可留在地址欄）。');
                     g('loc').focus(); return null; }
             }
-            return { title, image, ref, loc };
+            const lat=g('lat').value.trim(),lng=g('lng').value.trim();const coords=(lat!==''||lng!=='')?readCoords(lat+','+lng):coordsFromUrl(loc);if((lat!==''||lng!=='')&&(!coords||lat===''||lng==='')){alert('請輸入有效的緯度與經度，或一起清空');return null}
+            return { title, image, ref, loc, coords };
         }
         let lastDeleted=null, undoTimer=null;
         function showUndoToast(item){
@@ -880,14 +774,11 @@
             return reasons;
         }
         function renderIncompleteBanner(){
-            const banner=document.getElementById('incomplete-banner');
-            const bad=allItems.map(it=>({it,reasons:isIncomplete(it)})).filter(x=>x.reasons.length>0);
-            if(bad.length===0){ banner.style.display='none'; banner.innerHTML=''; return; }
-            banner.style.display='block';
-            banner.innerHTML=`⚠️ 有 ${bad.length} 筆資料不完整，請逐筆確認（不會自動修改）：` +
-                bad.map(({it,reasons})=>`<div style="margin-top:6px;">・${escapeHtml(it.title||'未命名收藏')}（${reasons.join('、')}）<button onclick="triggerEdit('${it.id}')">編輯</button><button onclick="deleteItem('${it.id}')">刪除</button></div>`).join('');
+            const banner=document.getElementById('incomplete-banner');const bad=allItems.map(it=>({it,reasons:isIncomplete(it)})).filter(x=>x.reasons.length);
+            banner.replaceChildren();banner.style.display=bad.length?'block':'none';if(!bad.length)return;
+            banner.append(document.createTextNode('⚠️ 有 '+bad.length+' 筆資料不完整，請逐筆確認（不會自動修改）：'));
+            for(const {it,reasons} of bad){const row=htmlNode('div','', '・'+(it.title||'未命名收藏')+'（'+reasons.join('、')+'）');const edit=htmlNode('button','','編輯');edit.onclick=()=>triggerEdit(it.id);const del=htmlNode('button','','刪除');del.onclick=()=>deleteItem(it.id);row.append(edit,del);banner.append(row)}
         }
-
         async function executeAdd() {
             const v = validateForm('add'); if(!v) return;
             const title = v.title;
@@ -899,17 +790,17 @@
             const city = document.getElementById('add-city').value;
             const ref = v.ref;
             const feature = document.getElementById('add-feature').value;
-            let platform = document.getElementById('add-platform').value;
-            if(platform === '其他') platform = document.getElementById('add-platform-other').value;
+            let platform = '';
 
             desc = bundleDescription(desc, ref, country, city, feature, platform);
+            if(v.coords)desc=appendExtraTags(desc,{Coords:v.coords.lat+','+v.coords.lon});
 
             const { error } = await db.from('products').insert([{ 
                 title, image_url: image, category, description: desc, location: loc
             }]);
 
             if (error) alert('新增失敗：' + error.message);
-            else { alert('✨ 已收藏！'); location.reload(); }
+            else { closeEditor();resetForm('add');await fetchItems(); }
         }
 
         async function executeUpdate() {
@@ -924,19 +815,18 @@
             const city = document.getElementById('edit-city').value;
             const ref = v.ref;
             const feature = document.getElementById('edit-feature').value;
-            let platform = document.getElementById('edit-platform').value;
-            if(platform === '其他') platform = document.getElementById('edit-platform-other').value;
+            const origItem = allItems.find(i => i.id == id);
+            let platform = origItem?.platform || '';
 
             desc = bundleDescription(desc, ref, country, city, feature, platform);
-            const origItem = allItems.find(i => i.id == id);
-            desc = appendExtraTags(desc, origItem ? origItem._extra : null);
+            const extra={...(origItem?origItem._extra:null)};delete extra.Coords;if(v.coords)extra.Coords=v.coords.lat+','+v.coords.lon;desc=appendExtraTags(desc,extra);
 
             const { error } = await db.from('products').update({ 
                 title, image_url: image, category, description: desc, location: loc
             }).eq('id', id);
 
             if (error) alert('更新失敗');
-            else { alert('✨ 修改完成'); switchToAddMode(); fetchItems(); }
+            else { closeEditor(); await fetchItems(); }
         }
 
         async function deleteItem(id) {
@@ -950,12 +840,12 @@
         }
 
         // --- 多選過濾器邏輯 ---
-        let filterState = { cat: [], country: [], city: [], plat: [], keyword: "" };
+        let filterState = { cat: [], country: [], city: [], keyword: "" };
 
         async function fetchItems() {
             const { data, error } = await db.from('products').select('*').order('created_at', { ascending: false });
             if (error) {
-                alert("讀取資料失敗：" + error.message + "\n(請至 Supabase 後台確認 RLS 是否已關閉)");
+                alert("讀取資料失敗：" + error.message + "\n請檢查網路及原本的資料庫存取設定。");
                 return console.error(error);
             }
 
@@ -984,148 +874,94 @@
             renderIncompleteBanner();
         }
 
-        function toggleMs(type) {
-            document.querySelectorAll('.ms-dropdown').forEach(d => {
-                if(d.id !== `drop-${type}`) d.classList.remove('show');
-            });
-            document.getElementById(`drop-${type}`).classList.toggle('show');
-        }
 
-        function updateDynamicFilters() {
-            // 選項固定來自全部收藏，不隨搜尋/篩選縮減
-            const getSet = (field) => new Set(allItems.map(item => item[field]).filter(v => v && v !== 'null' && v !== '-'));
-            renderMs('cat', getSet('category'));
-            renderMs('country', getSet('country'));
-            renderMs('city', getSet('city'));
-            renderMs('plat', getSet('platform'));
-            updateMsLabels();
+        const mainCats=['購物','餐廳','景點','旅館','其他'];
+        let favoriteOnly=false,listMode=false;let favorites=new Set();
+        try{favorites=new Set(JSON.parse(localStorage.getItem('wishlist_local_favorites')||'[]').map(String))}catch(e){}
+        function toggleFavoriteFilter(){favoriteOnly=!favoriteOnly;document.getElementById('favorite-filter').classList.toggle('active',favoriteOnly);applyFilter()}
+        function toggleLayout(){listMode=!listMode;document.getElementById('card-area').classList.toggle('list-mode',listMode);document.getElementById('layout-toggle').innerText=listMode?'▦':'☰'}
+        function toggleFavorite(id){id=String(id);if(favorites.has(id))favorites.delete(id);else favorites.add(id);try{localStorage.setItem('wishlist_local_favorites',JSON.stringify([...favorites]))}catch(e){}applyFilter();showDetail(id)}
+        function updateDynamicFilters(){
+            const countries=[...new Set(allItems.map(i=>i.country||'未指定'))].sort((a,b)=>a.localeCompare(b,'zh-Hant'));
+            const cities=[...new Set(allItems.filter(i=>!filterState.country.length||filterState.country.includes(i.country||'未指定')).map(i=>i.city||'未指定'))].sort((a,b)=>a.localeCompare(b,'zh-Hant'));
+            filterState.city=filterState.city.filter(c=>cities.includes(c));
+            renderTabs('country',countries);renderTabs('city',cities);renderTabs('cat',mainCats);
         }
-
-        function renderMs(type, set) {
-            const drop = document.getElementById(`drop-${type}`);
-            drop.innerHTML = '';
-            if(set.size === 0) { drop.innerHTML = '<div style="padding:5px;font-size:12px;color:#999;">無選項</div>'; return; }
-            
-            Array.from(set).sort().forEach(val => {
-                const isChecked = filterState[type].includes(val) ? 'checked' : '';
-                drop.innerHTML += `
-                    <label class="ms-label">
-                        <input type="checkbox" value="${val}" ${isChecked} onchange="handleMsChange('${type}', this)">
-                        ${val}
-                    </label>
-                `;
-            });
-        }
-
-        function handleMsChange(type, checkbox) {
-            if(checkbox.checked) {
-                if(!filterState[type].includes(checkbox.value)) filterState[type].push(checkbox.value);
-            } else {
-                filterState[type] = filterState[type].filter(v => v !== checkbox.value);
+        function renderTabs(type,values){
+            const target=document.getElementById('tabs-'+type),scroll=target.scrollLeft;target.replaceChildren();
+            for(const val of ['',...values]){
+                const b=document.createElement('button');b.type='button';b.className='convex-btn tab-choice';b.dataset.value=val;
+                const selected=val?filterState[type].includes(val):!filterState[type].length;b.setAttribute('aria-pressed',String(selected));
+                if(type==='cat'){if(val&&svgIcons[val]){const im=document.createElement('img');im.src=svgIcons[val];im.className='cat-icon';im.alt='';b.append(im)}else{const icon=document.createElement('span');icon.className='cat-icon';icon.textContent='▦';b.append(icon)}}
+                const label=document.createElement('span');label.textContent=val||'全部';b.append(label);b.onclick=()=>{if(!val)filterState[type]=[];else if(filterState[type].includes(val))filterState[type]=filterState[type].filter(v=>v!==val);else filterState[type].push(val);applyFilter()};target.append(b)
             }
-            updateMsLabels();
-            applyFilter();
+            target.scrollLeft=scroll;
         }
-
-        function updateMsLabels() {
-            const map = { cat: '類別', country: '國家', city: '都市', plat: '平台' };
-            Object.keys(map).forEach(k => {
-                const lbl = document.getElementById(`lbl-${k}`);
-                if(filterState[k].length === 0) lbl.innerText = `所有${map[k]}`;
-                else if(filterState[k].length === 1) lbl.innerText = filterState[k][0];
-                else lbl.innerText = `${filterState[k][0]} (+${filterState[k].length - 1})`;
-            });
+        function applyFilter(){
+            updateDynamicFilters();filterState.keyword=document.getElementById('filter-keyword').value.trim().toLowerCase();const kw=filterState.keyword;
+            filteredItems=allItems.filter(i=>(!filterState.cat.length||filterState.cat.includes(i.category))&&(!filterState.country.length||filterState.country.includes(i.country||'未指定'))&&(!filterState.city.length||filterState.city.includes(i.city||'未指定'))&&(!favoriteOnly||favorites.has(String(i.id)))&&(!kw||[i.title,i.cleanDesc,i.feature,i.country,i.city,i.location,i.platform,i._extra?.Tags].join(' ').toLowerCase().includes(kw)));
+            const sort=document.getElementById('sort-select').value;if(sort==='old')filteredItems.reverse();if(sort==='name')filteredItems.sort((a,b)=>String(a.title||'').localeCompare(String(b.title||''),'zh-Hant'));if(sort==='fav')filteredItems.sort((a,b)=>Number(favorites.has(String(b.id)))-Number(favorites.has(String(a.id))));
+            document.getElementById('result-count').textContent=filteredItems.length+' / '+allItems.length+' 筆';renderCards(filteredItems);mapLoaded=false;
         }
-
-        function applyFilter() {
-            filterState.keyword = document.getElementById('filter-keyword').value.toLowerCase();
-
-            filteredItems = allItems.filter(item => {
-                let match = true;
-                if(filterState.cat.length > 0 && !filterState.cat.includes(item.category)) match = false;
-                if(filterState.country.length > 0 && !filterState.country.includes(item.country)) match = false;
-                if(filterState.city.length > 0 && !filterState.city.includes(item.city)) match = false;
-                if(filterState.plat.length > 0 && !filterState.plat.includes(item.platform)) match = false;
-                
-                if (filterState.keyword) {
-                    const kw = filterState.keyword;
-                    if (!((item.title && item.title.toLowerCase().includes(kw)) || 
-                          (item.cleanDesc && item.cleanDesc.toLowerCase().includes(kw)) ||
-                          (item.feature && item.feature.toLowerCase().includes(kw)))) match = false;
-                }
-                return match;
-            });
-
-            renderCards(filteredItems);
-            updateDynamicFilters();
+        function resetFilter(){document.getElementById('filter-keyword').value='';filterState={cat:[],country:[],city:[],keyword:''};favoriteOnly=false;document.getElementById('favorite-filter').classList.remove('active');applyFilter()}
+        function htmlNode(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!=null)el.textContent=text;return el}
+        function isImageUrl(v){return isHttpUrl(v)||(/^data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(v)&&v.length<=750000)}
+        function isSafeLink(v){return isHttpUrl(v)}
+        function makeCardButton(label,className,fn){const el=htmlNode('button','btn-mini '+className,label);el.type='button';el.onclick=fn;return el}
+        function renderCards(items){
+            const c=document.getElementById('card-area');c.replaceChildren();c.classList.toggle('list-mode',listMode);
+            if(!items.length){c.append(htmlNode('p','empty-state','沒有符合的資料'));return}
+            for(const item of items){
+                const card=htmlNode('article','card'),imgWrap=htmlNode(isSafeLink(item.refUrl)?'a':'button','card-img-wrapper');
+                if(imgWrap.tagName==='A'){imgWrap.href=item.refUrl;imgWrap.target='_blank';imgWrap.rel='noopener noreferrer'}else{imgWrap.type='button';imgWrap.onclick=()=>showDetail(item.id);imgWrap.style.border='0'}
+                imgWrap.setAttribute('aria-label',(item.title||'收藏')+' 參考網址');
+                const noImg=()=>imgWrap.replaceChildren(htmlNode('div','no-img-box','無圖片'));
+                if(isImageUrl(item.image_url)){const img=htmlNode('img','card-img');img.alt=item.title||'收藏圖片';img.loading='lazy';img.onerror=noImg;imgWrap.append(img);img.src=item.image_url}else noImg();
+                const body=htmlNode('div','card-body'),meta=htmlNode('div','card-meta-row');
+                for(const val of [item.category,item.country,item.city,item.platform])if(val&&val!=='-')meta.append(htmlNode('div','meta-box',val));body.append(meta);
+                const title=htmlNode('button','card-title',item.title||'未命名收藏');title.type='button';title.onclick=()=>showDetail(item.id);body.append(title);
+                if(item.feature)body.append(htmlNode('div','card-feature','✨ '+item.feature));
+                const buttons=htmlNode('div','card-btn-row');
+                if(item.location||item.city||item._extra?.Coords){const b=makeCardButton('','btn-map',()=>navigateItem(item));b.setAttribute('aria-label','地圖 '+item.title);b.title='地圖';b.innerHTML='<svg class="btn-map-icon" viewBox="0 0 24 24"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>';buttons.append(b)}
+                const edit=makeCardButton('編輯','btn-edit',()=>triggerEdit(item.id)),del=makeCardButton('刪除','btn-del',()=>deleteItem(item.id));edit.setAttribute('aria-label','編輯 '+item.title);del.setAttribute('aria-label','刪除 '+item.title);buttons.append(edit,del);body.append(buttons);card.append(imgWrap,body);c.append(card)
+            }
         }
-
-        function resetFilter() {
-            document.getElementById('filter-keyword').value = "";
-            filterState = { cat: [], country: [], city: [], plat: [], keyword: "" };
-            applyFilter();
+        function escapeHtml(text){return String(text??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+        function coordsFromUrl(v){const m=String(v||'').match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/)||String(v||'').match(/[?&](?:query|q)=(-?\d+(?:\.\d+)?)(?:,|%2C)(-?\d+(?:\.\d+)?)/i);return m?readCoords(m[1]+','+m[2]):null}
+        function readCoords(v){if(!v)return null;const parts=String(v).split(',');if(parts.length!==2||parts.some(p=>!p.trim()))return null;const lat=Number(parts[0]),lon=Number(parts[1]);return Number.isFinite(lat)&&Number.isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180?{lat,lon}:null}
+        function navigateItem(i){const p=readCoords(i._extra?.Coords);if(p){window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.lat+','+p.lon),'_blank','noopener');return}openMapDirect(i.location,i.city)}
+        function showDetail(id){
+            const i=allItems.find(x=>String(x.id)===String(id));if(!i)return;document.getElementById('detail-title').textContent=i.title||'未命名收藏';const body=document.getElementById('detail-body');body.replaceChildren();
+            if(isImageUrl(i.image_url)){const img=htmlNode('img');img.src=i.image_url;img.alt=i.title;img.onerror=()=>img.remove();body.append(img)}
+            const dl=htmlNode('dl');for(const [label,value] of [['類別',i.category],['地區',[i.country,i.city].filter(Boolean).join(' · ')],['特點備註',i.feature],['詳細說明',i.cleanDesc],['地址',i.location],['參考網址',i.refUrl]])if(value){dl.append(htmlNode('dt','',label),htmlNode('dd','',value))};body.append(dl);
+            const row=htmlNode('div','action-row');const edit=htmlNode('button','convex-btn','編輯');edit.onclick=()=>{document.getElementById('detail-dialog').close();triggerEdit(i.id)};const favorite=htmlNode('button','convex-btn',favorites.has(String(id))?'♥ 已加入最愛':'♡ 加入最愛');favorite.onclick=()=>toggleFavorite(id);row.append(edit,favorite);if(isSafeLink(i.refUrl)){const a=htmlNode('a','convex-btn','原始網站');a.href=i.refUrl;a.target='_blank';a.rel='noopener noreferrer';row.append(a)}body.append(row);
+            const dialog=document.getElementById('detail-dialog');if(!dialog.open)dialog.showModal()
         }
-
-        function renderCards(items) {
-            const container = document.getElementById('card-area');
-            container.innerHTML = ''; 
-            if(items.length === 0) { container.innerHTML = '<p style="text-align:center; width:100%; color:#5F6F6E;">沒有符合的資料</p>'; return; }
-
-            items.forEach(item => {
-                const safeTitle = escapeHtml(item.title);
-                const safeLoc = escapeHtml(item.location || '');
-                const linkUrl = item.refUrl || "#";
-                const safeFeat = escapeHtml(item.feature || '');
-
-                let imgContent = item.image_url 
-                    ? `<img src="${item.image_url}" class="card-img" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'no-img-box\\'>無圖片</div>'">`
-                    : `<div class="no-img-box">無圖片</div>`;
-
-                let metaHtml = '<div class="card-meta-row">';
-                metaHtml += `<div class="meta-box">${item.category}</div>`;
-                if (item.country && item.country !== '-') metaHtml += `<div class="meta-box">${item.country}</div>`;
-                if (item.city && item.city !== '-') metaHtml += `<div class="meta-box">${item.city}</div>`;
-                if (item.platform && item.platform !== '-') metaHtml += `<div class="meta-box">${item.platform}</div>`;
-                metaHtml += '</div>';
-                
-                let mapBtnHtml = safeLoc ? `
-                    <button class="btn-mini btn-map" onclick="openMapDirect('${safeLoc}', '${item.city}')" title="地圖">
-                        <svg class="btn-map-icon" viewBox="0 0 24 24"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
-                    </button>` : '';
-
-                const html = `
-                    <div class="card">
-                        <a href="${linkUrl}" target="_blank" class="card-img-wrapper" title="網址">
-                            ${imgContent}
-                        </a>
-                        <div class="card-body">
-                            ${metaHtml}
-                            <div class="card-title">${safeTitle}</div>
-                            ${safeFeat ? `<div class="card-feature">✨ ${safeFeat}</div>` : ''}
-                            <div class="card-btn-row">
-                                ${mapBtnHtml}
-                                <button class="btn-mini btn-edit" onclick="triggerEdit('${item.id}')">編輯</button>
-                                <button class="btn-mini btn-del" onclick="deleteItem('${item.id}')">刪除</button>
-                            </div>
-                        </div>
-                    </div>`;
-                container.innerHTML += html;
-            });
+        async function uploadCover(mode,input){
+            const f=input.files?.[0];if(!f)return;try{if(!/^image\/(png|jpeg|webp|gif)$/.test(f.type)||f.size>8*1024*1024)throw Error('請選擇 8MB 以內圖片');const im=await createImageBitmap(f),canvas=document.createElement('canvas');const scale=Math.min(1,900/Math.max(im.width,im.height));canvas.width=Math.max(1,Math.round(im.width*scale));canvas.height=Math.max(1,Math.round(im.height*scale));canvas.getContext('2d').drawImage(im,0,0,canvas.width,canvas.height);let url=canvas.toDataURL('image/webp',.75);if(!isImageUrl(url))throw Error('圖片過大，請縮小後再上傳');document.getElementById(mode+'-img').value=url;updatePreview(mode)}catch(e){alert('圖片讀取失敗：'+e.message)}finally{input.value=''}
         }
-
-        function escapeHtml(text) {
-            if (!text) return '';
-            return text.replace(/'/g, "\\'").replace(/"/g, '"');
+        function openSettings(){document.getElementById('gemini-setting').value='';document.getElementById('gemini-status').textContent=localStorage.getItem('my_gemini_key')?'已設定金鑰':'尚未設定金鑰';document.getElementById('settings-dialog').showModal()}
+        function saveGeminiKey(){const v=document.getElementById('gemini-setting').value.trim();if(!v){alert('請輸入金鑰');return}localStorage.setItem('my_gemini_key',v);document.getElementById('gemini-setting').value='';document.getElementById('gemini-status').textContent='已設定金鑰'}
+        function clearGeminiKey(){if(confirm('清除此瀏覽器的 Gemini 金鑰？')){localStorage.removeItem('my_gemini_key');document.getElementById('gemini-status').textContent='尚未設定金鑰';document.getElementById('gemini-setting').value=''}}
+        function clearGeoCache(){if(confirm('清除本機地圖座標快取？收藏資料不會刪除。')){localStorage.removeItem('geo_cache_v1');mapLoaded=false;alert('已清除座標快取')}}
+        function rawRow(i){return {id:i.id,title:i.title,image_url:i.image_url,category:i.category,description:i.description,location:i.location,created_at:i.created_at}}
+        function download(name,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200)}
+        function exportBackup(kind){if(kind==='json'){download('收藏清單_正式備份.json',JSON.stringify({format:'wishlist-production-v1',products:allItems.map(rawRow),locations:locationData},null,2),'application/json');return}const cells=v=>'"'+String(v??'').replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';const headers=['名稱','類別','國家','都市','平台','地址','參考網址','特點','說明'];const rows=allItems.map(i=>[i.title,i.category,i.country,i.city,i.platform,i.location,i.refUrl,i.feature,i.cleanDesc]);download('收藏清單.csv','﻿'+[headers,...rows].map(r=>r.map(cells).join(',')).join('\r\n'),'text/csv;charset=utf-8')}
+        async function importBackup(input){try{const f=input.files?.[0];if(!f)return;const parsed=JSON.parse(await f.text());if(parsed.format!=='wishlist-production-v1'||!Array.isArray(parsed.products)||parsed.products.length>5000)throw Error('請選擇此正式版匯出的 JSON 備份');
+            const {data:latest,error:checkError}=await db.from('products').select('id,title,description');if(checkError)throw Error('無法確認目前資料，已停止匯入');
+            const seenIds=new Set(latest.map(i=>String(i.id))),seenContent=new Set(latest.map(i=>String(i.title)+'\u0000'+String(i.description||'')));const rows=[];
+            for(const i of parsed.products){if(!i||typeof i.title!=='string'||!i.title.trim()||!mainCats.includes(i.category)||!i.id)throw Error('備份包含不支援的資料格式');const signature=String(i.title)+'\u0000'+String(i.description||'');if(seenIds.has(String(i.id))||seenContent.has(signature))continue;if(i.image_url&&!isImageUrl(i.image_url))throw Error('備份包含無效圖片');rows.push(rawRow(i));seenIds.add(String(i.id));seenContent.add(signature)}
+            if(!rows.length){alert('所有收藏已存在，沒有新增資料');return}if(!confirm('確認新增 '+rows.length+' 筆缺少的收藏？不會覆蓋現有資料。'))return;
+            const {error}=await db.from('products').insert(rows);if(error)throw Error(error.message);alert('已匯入 '+rows.length+' 筆');await fetchItems()
+            }catch(e){alert('匯入停止：'+e.message)}finally{input.value=''}
         }
-
-        // --- 🤖 AI 賦能版超級抓取器 (直攻最新 3.6 版模型) ---
         async function autoFetch(mode) {
             const rawInput = document.getElementById(`${mode}-link-fetch`).value.trim();
             if (!rawInput) return alert('請貼上網址或輸入文字！');
             
-            const btn = event.target;
+            const btn = document.getElementById('btn-fetch-'+mode);
             const originalText = btn.innerText;
-            btn.innerText = "🤖 AI 解析中...";
+            btn.innerText = "🤖 AI 解析中...";btn.disabled=true;
 
             // 安全獲取 API Key
             let GEMINI_API_KEY = localStorage.getItem("my_gemini_key");
@@ -1136,7 +972,7 @@
                     localStorage.setItem("my_gemini_key", GEMINI_API_KEY);
                 } else {
                     alert("未輸入金鑰，無法啟用 AI 解析功能。");
-                    btn.innerText = originalText;
+                    btn.innerText = originalText;btn.disabled=false;
                     return;
                 }
             }
@@ -1217,7 +1053,7 @@
                 document.getElementById(`${mode}-loc`).value = result.location || targetUrl || "";
                 document.getElementById(`${mode}-feature`).value = result.feature || "";
                 
-                if (targetUrl) document.getElementById(`${mode}-ref-url`).value = targetUrl;
+                if (targetUrl) {document.getElementById(`${mode}-ref-url`).value=targetUrl;const p=coordsFromUrl(targetUrl);if(p){document.getElementById(mode+'-lat').value=p.lat;document.getElementById(mode+'-lng').value=p.lon;document.getElementById(mode+'-coord-details').open=true}}
 
                 if(result.category) {
                     const catBtns = document.querySelectorAll(`.cat-btn-${mode}`);
@@ -1226,38 +1062,9 @@
                     });
                 }
 
-                if(result.country) {
-                    const countrySelect = document.getElementById(`${mode}-country`);
-                    if(locationData[result.country]) {
-                        countrySelect.value = result.country;
-                        updateCityOptions(mode);
-                    } else {
-                        locationData[result.country] = [];
-                        saveCustomLocations();
-                        initCountrySelect(mode, result.country);
-                    }
+                if(validPlace(result.country)){ensurePlace(result.country,result.city);saveCustomLocations();initCountrySelect(mode,result.country);updateCityOptions(mode,validPlace(result.city)?result.city:'')}
 
-                    if(result.city) {
-                        if(!locationData[result.country].includes(result.city)) {
-                            locationData[result.country].push(result.city);
-                            saveCustomLocations();
-                        }
-                        updateCityOptions(mode, result.city);
-                    }
-                }
-
-                if(result.platform) {
-                    const platSelect = document.getElementById(`${mode}-platform`);
-                    if(["官網", "實體", "蝦皮", "momo", "淘寶"].includes(result.platform)) {
-                        platSelect.value = result.platform;
-                    } else if (result.platform) {
-                        platSelect.value = "其他";
-                        document.getElementById(`${mode}-platform-other`).value = result.platform;
-                    }
-                    toggleOtherInput(mode);
-                }
-
-                if (imageUrl) {
+                if (imageUrl && isImageUrl(imageUrl)) {
                     document.getElementById(`${mode}-img`).value = imageUrl;
                     updatePreview(mode);
                 }
@@ -1271,11 +1078,11 @@
                 }
             }
 
-            btn.innerText = originalText;
+            btn.innerText = originalText;btn.disabled=false;
         }
 
         // --- 內建總覽地圖座標轉換系統 (Smart Fallback) ---
-        let mapLoaded = false;
+        let mapLoaded = false, mapPlotting=false;
         let map = null;
         let markersCluster = null;
 
@@ -1289,7 +1096,7 @@
                     map.addLayer(markersCluster);
                 }
                 map.invalidateSize();
-                if(!mapLoaded) plotItemsOnMap();
+                if(!mapLoaded&&!mapPlotting) plotItemsOnMap();
             }, 200);
         }
         window.closeMap = function() { document.getElementById('map-overlay').style.display = 'none'; }
@@ -1311,6 +1118,7 @@
             return p;
         }
         async function geocodeItem(item){
+            const direct=readCoords(item._extra?.Coords)||coordsFromUrl(item.location)||coordsFromUrl(item.refUrl);if(direct)return {status:'ok',...direct};
             const address=item.location||'';
             const city=item.city&&item.city!=='-'?item.city:'';
             const country=item.country&&item.country!=='-'?item.country:'';
@@ -1342,11 +1150,12 @@
             return {status:'failed'};
         }
         async function plotItemsOnMap() {
+            mapPlotting=true;const snapshot=filteredItems.map(i=>String(i.id)).join(',');
             markersCluster.clearLayers();
             const loader=document.getElementById('map-loading');
             const status=document.getElementById('map-status');
             loader.style.display='block';
-            const itemsToMap=filteredItems.length>0?filteredItems:allItems;
+            const itemsToMap=filteredItems;
             let plotted=0,noAddress=0,failed=0,done=0;
             const bounds=[];
             // 並行上限 3（快取命中即時完成；實際 Nominatim 請求仍逐筆間隔）
@@ -1364,7 +1173,7 @@
             }
             await Promise.all([worker(),worker(),worker()]);
             loader.style.display='none';
-            mapLoaded=true;
+            mapPlotting=false;mapLoaded=snapshot===filteredItems.map(i=>String(i.id)).join(',');
             status.textContent=`已定位 ${plotted} 筆`+(noAddress?`・無地址未顯示 ${noAddress} 筆`:'')+(failed?`・定位失敗未顯示 ${failed} 筆`:'');
             if(bounds.length===1) map.setView(bounds[0],14);
             else if(bounds.length>1) map.fitBounds(L.latLngBounds(bounds).pad(0.1));
@@ -1383,11 +1192,14 @@
             const svgStr = svgIcons[item.category] || svgIcons['其他'];
             const myIcon = L.divIcon({ className: 'custom-div-icon', html: `<div class="marker-pin"><img src="${svgStr}" style="width:18px; height:18px; transform: rotate(45deg); filter: brightness(0) invert(1);"></div>`, iconSize: [34, 34], iconAnchor: [17, 42], popupAnchor: [0, -35] });
             const marker = L.marker([lat, lon], {icon: myIcon});
-            const popupContent = `<div style="text-align:center;">${item.image_url ? `<img src="${item.image_url}" class="popup-img" onclick="window.open('${item.refUrl || '#'}')">` : ''}<div class="popup-title" style="color:black; font-weight:bold; margin-top:5px;">${item.title}</div><div style="font-size:11px; color:#555; margin-bottom:5px;">${item.category}</div><button class="convex-btn" style="width:100%; font-size:12px; height:32px;" onclick="window.open('https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.location || item.title)}')">Google 導航</button></div>`;
-            marker.bindPopup(popupContent);
+            const popup=htmlNode('div');popup.style.textAlign='center';
+            if(isImageUrl(item.image_url)){const img=htmlNode('img','popup-img');img.src=item.image_url;img.alt=item.title||'';img.onerror=()=>img.remove();if(isSafeLink(item.refUrl)){img.onclick=()=>window.open(item.refUrl,'_blank','noopener')}popup.append(img)}
+            popup.append(htmlNode('strong','popup-title',item.title||'未命名收藏'),htmlNode('div','',item.category));
+            const nav=htmlNode('button','convex-btn','Google 導航');nav.style.width='100%';nav.onclick=()=>navigateItem(item);popup.append(nav);marker.bindPopup(popup);
             markersCluster.addLayer(marker);
         }
     </script>
 <div id="undo-toast"><span id="undo-msg"></span><button onclick="undoDelete()">復原</button></div>
 </body>
 </html>
+
