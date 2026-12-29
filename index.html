@@ -243,6 +243,12 @@
             .filter-select-container { display:none; }
             .filter-select-container.open { display:flex; flex-wrap:wrap; }
         }
+
+        .status-已去,.status-已吃,.status-已買,.status-已住 { background:#6BCB77; }
+        .status-想吃 { background:#FFA94D; } .status-想住 { background:#9B5DE5; }
+        .tag-chip { display:inline-block; background:#EDE7F6; color:#5E35B1; border-radius:999px; padding:1px 9px; font-size:12px; font-weight:bold; margin:2px 2px 0 0; }
+        .city-group-title { width:100%; font-size:20px; font-weight:bold; color:var(--text-main); margin:14px 4px 2px; }
+        #fetch-preview { display:none; margin:10px auto; max-width:640px; background:#FFF8EC; border:1.5px solid #E8B04B; border-radius:14px; padding:12px 16px; font-size:14px; color:#7A5510; }
     </style>
 </head>
 <body>
@@ -252,6 +258,16 @@
     </div>
 
     <div id="stats-bar"></div>
+    <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:8px auto; max-width:1100px; padding:0 12px;">
+        <button class="stat-chip" id="btn-highprio" onclick="toggleHighPrio()">⭐ 只看高優先</button>
+        <select id="tag-filter" onchange="applyFilter()" aria-label="標籤篩選" style="padding:6px 10px; border-radius:999px; border:none; font-weight:bold;"><option value="">所有標籤</option></select>
+        <button class="stat-chip" onclick="toggleGroupCity()" id="btn-group">🏙️ 依都市分組</button>
+        <button class="stat-chip" onclick="sortByNearby()">📍 附近收藏</button>
+        <button class="stat-chip" onclick="showItinerary()">🗓️ 一日行程 (<span id="itin-count">0</span>)</button>
+        <button class="stat-chip" onclick="exportData('json')">⬇️ JSON 匯出</button>
+        <button class="stat-chip" onclick="exportData('csv')">⬇️ CSV 匯出</button>
+    </div>
+    <div id="fetch-preview"></div>
     <!-- 新增資料面板（彈窗） -->
     <div id="section-add" class="panel-container hidden">
         <div class="search-container">
@@ -345,12 +361,26 @@
             <span class="input-label">狀態 / 優先順序</span>
             <div style="display:flex; gap:10px;">
                 <select id="add-status" class="sunken-input" style="flex:1;">
-                    <option value="想去">想去</option><option value="想買">想買</option><option value="已完成">已完成</option>
+                    <option value="想去">想去</option><option value="已去">已去</option><option value="想吃">想吃</option><option value="已吃">已吃</option><option value="想買">想買</option><option value="已買">已買</option><option value="想住">想住</option><option value="已住">已住</option><option value="已完成">已完成</option>
                 </select>
                 <select id="add-prio" class="sunken-input" style="flex:1;">
                     <option value="1">⭐ 高優先</option><option value="2" selected>普通</option><option value="3">低優先</option>
                 </select>
             </div>
+        </div>
+
+        <div class="input-group">
+            <span class="input-label">價格 / 幣別（購物・人均・房價）</span>
+            <div style="display:flex; gap:10px;">
+                <input type="number" min="0" step="any" id="add-price" class="sunken-input" placeholder="價格" style="flex:2;">
+                <select id="add-currency" class="sunken-input" style="flex:1;">
+                    <option value="TWD">TWD</option><option value="JPY">JPY</option><option value="USD">USD</option><option value="KRW">KRW</option><option value="EUR">EUR</option><option value="HKD">HKD</option><option value="CNY">CNY</option>
+                </select>
+            </div>
+        </div>
+        <div class="input-group">
+            <span class="input-label">標籤（逗號分隔，如：親子,雨天備案）</span>
+            <input type="text" id="add-tags" class="sunken-input" placeholder="親子, 下次旅行">
         </div>
 
         <div class="input-group">
@@ -460,12 +490,26 @@
             <span class="input-label">狀態 / 優先順序</span>
             <div style="display:flex; gap:10px;">
                 <select id="edit-status" class="sunken-input" style="flex:1;">
-                    <option value="想去">想去</option><option value="想買">想買</option><option value="已完成">已完成</option>
+                    <option value="想去">想去</option><option value="已去">已去</option><option value="想吃">想吃</option><option value="已吃">已吃</option><option value="想買">想買</option><option value="已買">已買</option><option value="想住">想住</option><option value="已住">已住</option><option value="已完成">已完成</option>
                 </select>
                 <select id="edit-prio" class="sunken-input" style="flex:1;">
                     <option value="1">⭐ 高優先</option><option value="2" selected>普通</option><option value="3">低優先</option>
                 </select>
             </div>
+        </div>
+
+        <div class="input-group">
+            <span class="input-label">價格 / 幣別（購物・人均・房價）</span>
+            <div style="display:flex; gap:10px;">
+                <input type="number" min="0" step="any" id="edit-price" class="sunken-input" placeholder="價格" style="flex:2;">
+                <select id="edit-currency" class="sunken-input" style="flex:1;">
+                    <option value="TWD">TWD</option><option value="JPY">JPY</option><option value="USD">USD</option><option value="KRW">KRW</option><option value="EUR">EUR</option><option value="HKD">HKD</option><option value="CNY">CNY</option>
+                </select>
+            </div>
+        </div>
+        <div class="input-group">
+            <span class="input-label">標籤（逗號分隔，如：親子,雨天備案）</span>
+            <input type="text" id="edit-tags" class="sunken-input" placeholder="親子, 下次旅行">
         </div>
 
         <div class="input-group">
@@ -830,6 +874,9 @@
             document.getElementById('edit-feature').value = feature;
             document.getElementById('edit-status').value = item.status || '想去';
             document.getElementById('edit-prio').value = String(item.prio || 2);
+            document.getElementById('edit-price').value = item.price || '';
+            document.getElementById('edit-currency').value = item.currency || 'TWD';
+            document.getElementById('edit-tags').value = (item.tags || []).join(',');
             document.getElementById('edit-ref-url').value = refUrl;
             document.getElementById('edit-desc').value = desc.trim();
 
@@ -866,7 +913,7 @@
             }
         }
 
-        function bundleDescription(desc, ref, country, city, feature, platform, status, prio) {
+        function bundleDescription(desc, ref, country, city, feature, platform, status, prio, price, currency, tags) {
             let finalDesc = desc;
             if(country) finalDesc += `\n[Country:${country}]`;
             if(city) finalDesc += `\n[City:${city}]`;
@@ -875,6 +922,9 @@
             if(platform) finalDesc += `\n[Plat:${platform}]`;
             if(status) finalDesc += `\n[Status:${status}]`;
             if(prio) finalDesc += `\n[Prio:${prio}]`;
+            if(price) finalDesc += `\n[Price:${price}]`;
+            if(price&&currency) finalDesc += `\n[Cur:${currency}]`;
+            if(tags) finalDesc += `\n[Tags:${tags}]`;
             return finalDesc;
         }
 
@@ -946,7 +996,7 @@
             let platform = document.getElementById('add-platform').value;
             if(platform === '其他') platform = document.getElementById('add-platform-other').value;
 
-            desc = bundleDescription(desc, ref, country, city, feature, platform, document.getElementById('add-status').value, document.getElementById('add-prio').value);
+            desc = bundleDescription(desc, ref, country, city, feature, platform, document.getElementById('add-status').value, document.getElementById('add-prio').value, document.getElementById('add-price').value.trim(), document.getElementById('add-currency').value, document.getElementById('add-tags').value.split(/[,，]/).map(s=>s.trim()).filter(Boolean).join(','));
 
             const { error } = await db.from('products').insert([{ 
                 title, image_url: image, category, description: desc, location: loc
@@ -971,7 +1021,7 @@
             let platform = document.getElementById('edit-platform').value;
             if(platform === '其他') platform = document.getElementById('edit-platform-other').value;
 
-            desc = bundleDescription(desc, ref, country, city, feature, platform, document.getElementById('edit-status').value, document.getElementById('edit-prio').value);
+            desc = bundleDescription(desc, ref, country, city, feature, platform, document.getElementById('edit-status').value, document.getElementById('edit-prio').value, document.getElementById('edit-price').value.trim(), document.getElementById('edit-currency').value, document.getElementById('edit-tags').value.split(/[,，]/).map(s=>s.trim()).filter(Boolean).join(','));
 
             const { error } = await db.from('products').update({ 
                 title, image_url: image, category, description: desc, location: loc
@@ -993,6 +1043,62 @@
 
         // --- 多選過濾器邏輯 ---
         let filterState = { cat: [], country: [], city: [], plat: [], keyword: "" };
+
+
+        const STATUS_PAIRS={'景點':['想去','已去'],'餐廳':['想吃','已吃'],'購物':['想買','已買'],'旅館':['想住','已住'],'其他':['想去','已完成']};
+        const DONE_STATUSES=['已去','已吃','已買','已住','已完成'];
+        function normalizeStatus(category,status){
+            const pair=STATUS_PAIRS[category]||STATUS_PAIRS['其他'];
+            if(!status) return pair[0];
+            if(DONE_STATUSES.includes(status)) return pair[1];
+            if(['想去','想吃','想買','想住'].includes(status)) return pair[0];
+            return status;
+        }
+        let onlyHighPrio=false, groupByCity=false, nearbyOrder=null;
+        function toggleHighPrio(){ onlyHighPrio=!onlyHighPrio;
+            document.getElementById('btn-highprio').style.background=onlyHighPrio?'#FFD93D':''; applyFilter(); }
+        function toggleGroupCity(){ groupByCity=!groupByCity;
+            document.getElementById('btn-group').style.background=groupByCity?'#FFD93D':''; applyFilter(); }
+        function getItinerary(){ try{ return JSON.parse(localStorage.getItem('wishlist_itinerary')||'[]'); }catch(e){ return []; } }
+        function setItinerary(ids){ localStorage.setItem('wishlist_itinerary',JSON.stringify(ids));
+            const el=document.getElementById('itin-count'); if(el) el.textContent=ids.length; }
+        function addToItinerary(id){ const ids=getItinerary(); if(!ids.includes(id)){ ids.push(id); setItinerary(ids); alert('已加入一日行程'); } else alert('已在行程中'); }
+        function showItinerary(){
+            const ids=getItinerary();
+            const items=ids.map(id=>allItems.find(i=>i.id==id)).filter(Boolean);
+            document.getElementById('detail-card').innerHTML=`<h2 style="margin:4px 0 12px;">🗓️ 一日行程（${items.length}）</h2>`+
+                (items.length?items.map((it,i)=>`<p style="margin:8px 0;">${i+1}. <b>${escapeHtml(it.title||'未命名')}</b> ${it.city?'・'+escapeHtml(it.city):''} ${it.location&&!it.location.startsWith('http')?'・'+escapeHtml(it.location):''} <button onclick="setItinerary(getItinerary().filter(x=>x!='${it.id}'));showItinerary()">移除</button></p>`).join(''):'<p>尚無行程，在卡片詳情按「加入行程」。</p>')+
+                `<div style="display:flex;gap:10px;margin-top:16px;"><button class="convex-btn" onclick="setItinerary([]);showItinerary()">清空</button><button class="convex-btn" onclick="closeDetail()">關閉</button></div>`;
+            document.getElementById('detail-overlay').style.display='flex';
+        }
+        function exportData(kind){
+            const rows=allItems.map(it=>({title:it.title,category:it.category,status:it.status,prio:it.prio,price:it.price,currency:it.currency,tags:(it.tags||[]).join(','),country:it.country,city:it.city,platform:it.platform,location:it.location,refUrl:it.refUrl,feature:it.feature,description:(it.cleanDesc||'').trim(),image_url:it.image_url,created_at:it.created_at}));
+            let content,mime,name;
+            if(kind==='json'){ content=JSON.stringify(rows,null,2); mime='application/json'; name='wishlist-backup.json'; }
+            else{ const keys=Object.keys(rows[0]||{}); const esc=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+                content='\ufeff'+keys.join(',')+'\n'+rows.map(r=>keys.map(k=>esc(r[k])).join(',')).join('\n'); mime='text/csv'; name='wishlist-backup.csv'; }
+            const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([content],{type:mime})); a.download=name; a.click(); URL.revokeObjectURL(a.href);
+        }
+        function itemCoords(it){
+            const city=it.city&&it.city!=='-'?it.city:'', country=it.country&&it.country!=='-'?it.country:'';
+            const qs=[`${country} ${city} ${it.location||''}`,`${city} ${it.location||''}`,it.location||'',`${country} ${city} ${it.title||''}`,`${city} ${it.title||''}`];
+            for(const q of qs){ const key=q.trim().toLowerCase().replace(/\s+/g,' '); if(key){ const c=geoCacheGet(key); if(c) return c; } }
+            return null;
+        }
+        function sortByNearby(){
+            if(!navigator.geolocation){ alert('此瀏覽器不支援定位'); return; }
+            navigator.geolocation.getCurrentPosition(pos=>{
+                const {latitude:la,longitude:lo}=pos.coords;
+                const dist=it=>{ const c=itemCoords(it); if(!c) return Infinity;
+                    const R=6371,dLa=(c.lat-la)*Math.PI/180,dLo=(c.lon-lo)*Math.PI/180;
+                    const a=Math.sin(dLa/2)**2+Math.cos(la*Math.PI/180)*Math.cos(c.lat*Math.PI/180)*Math.sin(dLo/2)**2;
+                    return 2*R*Math.asin(Math.sqrt(a)); };
+                nearbyOrder=new Map(allItems.map(it=>[it.id,dist(it)]));
+                const known=[...nearbyOrder.values()].filter(isFinite).length;
+                alert(`已依距離排序（${known} 筆有座標快取，其餘排後面；先開一次總覽地圖可建立快取）`);
+                applyFilter();
+            },()=>alert('定位被拒或失敗，無法依附近排序；其他功能不受影響。'),{timeout:8000});
+        }
 
         async function fetchItems() {
             const { data, error } = await db.from('products').select('*').order('created_at', { ascending: false });
@@ -1021,9 +1127,16 @@
                 if(stMatch) { status = stMatch[1]; desc = desc.replace(stMatch[0], ""); }
                 const prMatch = desc.match(/\n?\[Prio:(.*?)\]/);
                 if(prMatch) { prio = parseInt(prMatch[1]) || 2; desc = desc.replace(prMatch[0], ""); }
-                if(!status) status = item.category === '購物' ? '想買' : '想去';
+                let price = "", currency = "TWD", tags = [];
+                const priceMatch = desc.match(/\n?\[Price:(.*?)\]/);
+                if(priceMatch) { price = priceMatch[1]; desc = desc.replace(priceMatch[0], ""); }
+                const curMatch = desc.match(/\n?\[Cur:(.*?)\]/);
+                if(curMatch) { currency = curMatch[1]; desc = desc.replace(curMatch[0], ""); }
+                const tagsMatch = desc.match(/\n?\[Tags:(.*?)\]/);
+                if(tagsMatch) { tags = tagsMatch[1].split(',').map(s=>s.trim()).filter(Boolean); desc = desc.replace(tagsMatch[0], ""); }
+                status = normalizeStatus(item.category, status);
 
-                return { ...item, cleanDesc: desc, country, city, refUrl, feature, platform, status, prio };
+                return { ...item, cleanDesc: desc, country, city, refUrl, feature, platform, status, prio, price, currency, tags };
             });
 
             updateDynamicFilters();
@@ -1104,7 +1217,11 @@
                 return match;
             });
 
+            if(onlyHighPrio) filteredItems=filteredItems.filter(it=>it.prio===1);
+            const tagVal=document.getElementById('tag-filter')?.value||'';
+            if(tagVal) filteredItems=filteredItems.filter(it=>(it.tags||[]).includes(tagVal));
             const sortMode = document.getElementById('sort-select')?.value || 'newest';
+            if(nearbyOrder) filteredItems.sort((a,b)=>(nearbyOrder.get(a.id)??Infinity)-(nearbyOrder.get(b.id)??Infinity));
             filteredItems.sort((a,b)=>{
                 if(sortMode==='name') return (a.title||'').localeCompare(b.title||'','zh-TW');
                 if(sortMode==='city') return (a.city||'').localeCompare(b.city||'','zh-TW') || (a.title||'').localeCompare(b.title||'','zh-TW');
@@ -1125,15 +1242,21 @@
         function renderStats(){
             const bar=document.getElementById('stats-bar'); if(!bar) return;
             const cats={}; let want=0,done=0;
-            allItems.forEach(it=>{ cats[it.category]=(cats[it.category]||0)+1; if(it.status==='已完成')done++; else want++; });
+            allItems.forEach(it=>{ cats[it.category]=(cats[it.category]||0)+1; if(DONE_STATUSES.includes(it.status))done++; else want++; });
+            const budgets={}; allItems.forEach(it=>{ const p=parseFloat(it.price); if(p&&!DONE_STATUSES.includes(it.status)) budgets[it.currency||'TWD']=(budgets[it.currency||'TWD']||0)+p; });
+            const tagSel=document.getElementById('tag-filter');
+            if(tagSel){ const cur=tagSel.value; const allTags=[...new Set(allItems.flatMap(it=>it.tags||[]))].sort();
+                tagSel.innerHTML='<option value="">所有標籤</option>'+allTags.map(tg=>`<option value="${tg}">${tg}</option>`).join(''); tagSel.value=cur; }
+            setItinerary(getItinerary());
             bar.innerHTML=`<span class="stat-chip">總數 ${allItems.length}</span><span class="stat-chip">想去／想買 ${want}</span><span class="stat-chip">已完成 ${done}</span>`+
+                Object.entries(budgets).map(([k,v])=>`<span class="stat-chip">預算 ${k} ${v.toLocaleString()}</span>`).join('')+
                 Object.entries(cats).map(([k,v])=>`<span class="stat-chip">${k} ${v}</span>`).join('');
         }
         function openDetail(id){
             const it=allItems.find(i=>i.id==id); if(!it) return;
             const rows=[['類別',it.category],['狀態',it.status],['優先順序',it.prio===1?'⭐ 高':it.prio===3?'低':'普通'],
                 ['國家／都市',[it.country,it.city].filter(x=>x&&x!=='-').join(' ')],['平台',it.platform],
-                ['地址',it.location&&!it.location.startsWith('http')?it.location:''],['重點備註',it.feature],['詳細說明',(it.cleanDesc||'').trim()]]
+                ['地址',it.location&&!it.location.startsWith('http')?it.location:''],['價格',it.price?`${it.currency} ${Number(it.price).toLocaleString()}`:''],['標籤',(it.tags||[]).map(tg=>'#'+tg).join(' ')],['重點備註',it.feature],['詳細說明',(it.cleanDesc||'').trim()]]
                 .filter(([,v])=>v).map(([k,v])=>`<p style="margin:6px 0;"><b>${k}：</b>${escapeHtml(String(v))}</p>`).join('');
             document.getElementById('detail-card').innerHTML=
                 `${it.image_url?`<img src="${it.image_url}" onerror="this.style.display='none'">`:''}
@@ -1141,6 +1264,7 @@
                  <div style="display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;">
                    ${it.refUrl?`<button class="convex-btn" onclick="window.open('${it.refUrl}','_blank')">開啟連結</button>`:''}
                    ${it.location?`<button class="convex-btn" onclick="openMapDirect('${escapeHtml(it.location)}','${it.city||''}')">地圖</button>`:''}
+                   <button class="convex-btn" onclick="addToItinerary('${it.id}')">加入行程</button>
                    <button class="convex-btn" onclick="triggerEdit('${it.id}')">編輯</button>
                    <button class="convex-btn" onclick="closeDetail()">關閉</button>
                  </div>`;
@@ -1153,7 +1277,10 @@
             container.innerHTML = ''; 
             if(items.length === 0) { container.innerHTML = '<p style="text-align:center; width:100%; color:#5F6F6E;">沒有符合的資料</p>'; return; }
 
+            let lastCity=null;
             items.forEach(item => {
+                if(groupByCity){ const c=item.city&&item.city!=='-'?item.city:'未分類都市';
+                    if(c!==lastCity){ lastCity=c; container.innerHTML+=`<div class="city-group-title">🏙️ ${escapeHtml(c)}</div>`; } }
                 const safeTitle = escapeHtml(item.title);
                 const safeLoc = escapeHtml(item.location || '');
                 const linkUrl = item.refUrl || "#";
@@ -1186,6 +1313,9 @@
                             <div><span class="status-badge status-${item.status}">${item.status}</span>${item.prio===1?' <span title="高優先">⭐</span>':''}</div>
                             ${safeFeat ? `<div class="card-feature">✨ ${safeFeat}</div>` : ''}
                             ${item.location && !item.location.startsWith('http') ? `<div class="card-addr">📍 ${escapeHtml(item.location)}</div>` : ''}
+                            ${item.price ? `<div class="card-addr">💰 ${item.currency} ${Number(item.price).toLocaleString()}</div>` : ''}
+                            ${(item.tags||[]).length ? `<div>${item.tags.map(tg=>`<span class="tag-chip">#${escapeHtml(tg)}</span>`).join('')}</div>` : ''}
+                            ${nearbyOrder&&isFinite(nearbyOrder.get(item.id)) ? `<div class="card-addr">🧭 約 ${nearbyOrder.get(item.id).toFixed(1)} km</div>` : ''}
                             <div class="card-btn-row" onclick="event.stopPropagation()">
                                 ${mapBtnHtml}
                                 <button class="btn-mini btn-edit" onclick="triggerEdit('${item.id}')">編輯</button>
@@ -1345,6 +1475,11 @@
                     document.getElementById(`${mode}-img`).value = imageUrl;
                     updatePreview(mode);
                 }
+                if (result.price) document.getElementById(`${mode}-price`).value = result.price;
+                // 抓取預覽：確認後才按儲存
+                const pv=document.getElementById('fetch-preview');
+                pv.style.display='block';
+                pv.innerHTML=`<b>🔍 抓取預覽（尚未儲存）</b><br>名稱：${escapeHtml(result.title||'（無）')}<br>地址：${escapeHtml(result.location||'（無）')}<br>價格：${result.price?escapeHtml(String(result.price)):'（無）'}<br>${imageUrl?`<img src="${imageUrl}" style="max-width:220px;border-radius:10px;margin-top:6px;">`:''}<br>請檢查表單內容，確認無誤後按「${mode==='add'?'新增':'確認修改'}」儲存；不儲存可直接關閉表單。 <button onclick="document.getElementById('fetch-preview').style.display='none'">知道了</button>`;
 
             } catch (e) {
                 console.error("AI 解析失敗:", e);
