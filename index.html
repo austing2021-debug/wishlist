@@ -221,6 +221,28 @@
         
         .leaflet-popup-content-wrapper { border-radius: 12px; }
         .popup-img { width: 100%; height: 100px; object-fit: cover; border-radius: 8px; margin-bottom: 5px; cursor: pointer; }
+
+        /* 第二批 */
+        #stats-bar { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:10px auto 4px; max-width:1100px; padding:0 12px; }
+        .stat-chip { background:var(--bg-panel); border-radius:999px; padding:6px 14px; font-size:14px; font-weight:bold; color:var(--text-main); box-shadow:2px 2px 5px rgba(0,0,0,.12); }
+        .panel-container { position:fixed; inset:0; z-index:2000; overflow-y:auto; background:rgba(0,0,0,.45); padding:18px 10px 40px; }
+        .panel-container > * { max-width:640px; margin-left:auto; margin-right:auto; background:var(--bg-panel); }
+        .card-img-wrapper { aspect-ratio:4/3; }
+        .card-img { object-fit:cover !important; }
+        .card-addr { font-size:12px; color:#777; margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .status-badge { display:inline-block; padding:2px 10px; border-radius:999px; font-size:12px; font-weight:bold; color:#fff; }
+        .status-想去 { background:#4A90D9; } .status-想買 { background:#F48FB1; } .status-已完成 { background:#6BCB77; }
+        #detail-overlay { position:fixed; inset:0; z-index:2100; background:rgba(0,0,0,.5); display:none; align-items:flex-start; justify-content:center; overflow-y:auto; padding:24px 12px; }
+        #detail-card { background:#fff; border-radius:20px; max-width:560px; width:100%; padding:18px; color:#333; }
+        #detail-card img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:14px; }
+        .fab-label { width:auto !important; border-radius:999px !important; padding:0 18px; font-weight:bold; font-size:15px; height:50px; }
+        #sort-select { padding:8px 10px; border-radius:10px; border:none; background:var(--bg-panel); font-weight:bold; color:var(--text-main); box-shadow:2px 2px 4px rgba(0,0,0,.15); }
+        #filter-toggle { display:none; }
+        @media(max-width:649px){
+            #filter-toggle { display:block; }
+            .filter-select-container { display:none; }
+            .filter-select-container.open { display:flex; flex-wrap:wrap; }
+        }
     </style>
 </head>
 <body>
@@ -229,8 +251,9 @@
         <h1>⚜️ 收藏清單 ⚜️</h1>
     </div>
 
-    <!-- 新增資料面板 -->
-    <div id="section-add" class="panel-container">
+    <div id="stats-bar"></div>
+    <!-- 新增資料面板（彈窗） -->
+    <div id="section-add" class="panel-container hidden">
         <div class="search-container">
             <div style="display:flex; gap:10px;">
                 <input type="text" id="add-link-fetch" class="sunken-input" placeholder="🔗 貼上網址或地圖連結 / 或輸入關鍵字">
@@ -319,6 +342,18 @@
         </div>
 
         <div class="input-group">
+            <span class="input-label">狀態 / 優先順序</span>
+            <div style="display:flex; gap:10px;">
+                <select id="add-status" class="sunken-input" style="flex:1;">
+                    <option value="想去">想去</option><option value="想買">想買</option><option value="已完成">已完成</option>
+                </select>
+                <select id="add-prio" class="sunken-input" style="flex:1;">
+                    <option value="1">⭐ 高優先</option><option value="2" selected>普通</option><option value="3">低優先</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="input-group">
             <span class="input-label">詳細說明</span>
             <textarea id="add-desc" class="sunken-input" rows="3" placeholder="備註" style="height:auto; min-height:60px; padding-top:10px;"></textarea>
         </div>
@@ -326,6 +361,7 @@
         <div class="action-row">
             <button class="convex-btn action-btn-add" onclick="executeAdd()">新 增</button>
             <button class="convex-btn action-btn-reset" onclick="resetForm('add')">重置</button>
+            <button class="convex-btn action-btn-reset" onclick="closePanels()">關閉</button>
         </div>
     </div>
 
@@ -421,6 +457,18 @@
         </div>
 
         <div class="input-group">
+            <span class="input-label">狀態 / 優先順序</span>
+            <div style="display:flex; gap:10px;">
+                <select id="edit-status" class="sunken-input" style="flex:1;">
+                    <option value="想去">想去</option><option value="想買">想買</option><option value="已完成">已完成</option>
+                </select>
+                <select id="edit-prio" class="sunken-input" style="flex:1;">
+                    <option value="1">⭐ 高優先</option><option value="2" selected>普通</option><option value="3">低優先</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="input-group">
             <span class="input-label">詳細說明</span>
             <textarea id="edit-desc" class="sunken-input" rows="3" placeholder="備註" style="height:auto; min-height:60px; padding-top:10px;"></textarea>
         </div>
@@ -434,6 +482,10 @@
     <!-- 篩選列：多選 Checkbox 系統 -->
     <div class="filter-wrapper">
         <input type="text" id="filter-keyword" class="filter-search-box" placeholder="搜尋" oninput="applyFilter()">
+        <button id="filter-toggle" class="filter-reset-btn" onclick="document.querySelector('.filter-select-container').classList.toggle('open')">篩選 ▾</button>
+        <select id="sort-select" onchange="applyFilter()" aria-label="排序">
+            <option value="newest">最新</option><option value="name">名稱</option><option value="city">都市</option><option value="prio">優先順序</option>
+        </select>
         
         <div class="filter-select-container">
             <div class="ms-container">
@@ -454,7 +506,7 @@
             </div>
         </div>
 
-        <button class="filter-reset-btn btn-danger-style" onclick="resetFilter()">↺</button>
+        <button class="filter-reset-btn btn-danger-style" onclick="resetFilter()">清除篩選</button>
     </div>
 
     <div id="incomplete-banner" style="display:none"></div>
@@ -466,10 +518,11 @@
     <!-- 懸浮按鈕：Map & 回頂部 -->
     <div class="fab-container">
         <!-- 開啟內建地圖總覽 -->
-        <button class="fab-btn" onclick="showMap()" title="開啟總覽地圖">
+        <button class="fab-btn fab-label" onclick="openAddPanel()">＋新增</button>
+        <button class="fab-btn fab-label" onclick="showMap()" title="開啟總覽地圖">總覽地圖
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
         </button>
-        <button class="fab-btn hidden" id="go-top-btn" onclick="scrollToTop()">
+        <button class="fab-btn fab-label hidden" id="go-top-btn" onclick="scrollToTop()">回頂部
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/></svg>
         </button>
     </div>
@@ -701,10 +754,14 @@
             btnElement.classList.add('active');
         }
 
-        function switchToAddMode() {
-            document.getElementById('section-add').classList.remove('hidden');
+        function switchToAddMode() { closePanels(); }
+        function closePanels(){
+            document.getElementById('section-add').classList.add('hidden');
             document.getElementById('section-edit').classList.add('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function openAddPanel(){
+            document.getElementById('section-edit').classList.add('hidden');
+            document.getElementById('section-add').classList.remove('hidden');
         }
 
         function resetForm(mode) {
@@ -730,9 +787,9 @@
             const item = allItems.find(i => i.id == id);
             if (!item) return alert('讀取資料錯誤');
             
+            closeDetail();
             document.getElementById('section-add').classList.add('hidden');
             document.getElementById('section-edit').classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
 
             document.getElementById('edit-id').value = item.id;
             document.getElementById('edit-title').value = item.title;
@@ -771,6 +828,8 @@
             updateCityOptions('edit', city); 
 
             document.getElementById('edit-feature').value = feature;
+            document.getElementById('edit-status').value = item.status || '想去';
+            document.getElementById('edit-prio').value = String(item.prio || 2);
             document.getElementById('edit-ref-url').value = refUrl;
             document.getElementById('edit-desc').value = desc.trim();
 
@@ -807,13 +866,15 @@
             }
         }
 
-        function bundleDescription(desc, ref, country, city, feature, platform) {
+        function bundleDescription(desc, ref, country, city, feature, platform, status, prio) {
             let finalDesc = desc;
             if(country) finalDesc += `\n[Country:${country}]`;
             if(city) finalDesc += `\n[City:${city}]`;
             if(ref) finalDesc += `\n[Ref:${ref}]`;
             if(feature) finalDesc += `\n[Feat:${feature}]`;
             if(platform) finalDesc += `\n[Plat:${platform}]`;
+            if(status) finalDesc += `\n[Status:${status}]`;
+            if(prio) finalDesc += `\n[Prio:${prio}]`;
             return finalDesc;
         }
 
@@ -885,7 +946,7 @@
             let platform = document.getElementById('add-platform').value;
             if(platform === '其他') platform = document.getElementById('add-platform-other').value;
 
-            desc = bundleDescription(desc, ref, country, city, feature, platform);
+            desc = bundleDescription(desc, ref, country, city, feature, platform, document.getElementById('add-status').value, document.getElementById('add-prio').value);
 
             const { error } = await db.from('products').insert([{ 
                 title, image_url: image, category, description: desc, location: loc
@@ -910,7 +971,7 @@
             let platform = document.getElementById('edit-platform').value;
             if(platform === '其他') platform = document.getElementById('edit-platform-other').value;
 
-            desc = bundleDescription(desc, ref, country, city, feature, platform);
+            desc = bundleDescription(desc, ref, country, city, feature, platform, document.getElementById('edit-status').value, document.getElementById('edit-prio').value);
 
             const { error } = await db.from('products').update({ 
                 title, image_url: image, category, description: desc, location: loc
@@ -955,13 +1016,20 @@
                 if(featMatch) { feature = featMatch[1]; desc = desc.replace(featMatch[0], ""); }
                 const platMatch = desc.match(/\n?\[Plat:(.*?)\]/);
                 if(platMatch) { platform = platMatch[1]; desc = desc.replace(platMatch[0], ""); }
+                let status = "", prio = 2;
+                const stMatch = desc.match(/\n?\[Status:(.*?)\]/);
+                if(stMatch) { status = stMatch[1]; desc = desc.replace(stMatch[0], ""); }
+                const prMatch = desc.match(/\n?\[Prio:(.*?)\]/);
+                if(prMatch) { prio = parseInt(prMatch[1]) || 2; desc = desc.replace(prMatch[0], ""); }
+                if(!status) status = item.category === '購物' ? '想買' : '想去';
 
-                return { ...item, cleanDesc: desc, country, city, refUrl, feature, platform };
+                return { ...item, cleanDesc: desc, country, city, refUrl, feature, platform, status, prio };
             });
 
             updateDynamicFilters();
             applyFilter();
             renderIncompleteBanner();
+            renderStats();
         }
 
         function toggleMs(type) {
@@ -1036,6 +1104,13 @@
                 return match;
             });
 
+            const sortMode = document.getElementById('sort-select')?.value || 'newest';
+            filteredItems.sort((a,b)=>{
+                if(sortMode==='name') return (a.title||'').localeCompare(b.title||'','zh-TW');
+                if(sortMode==='city') return (a.city||'').localeCompare(b.city||'','zh-TW') || (a.title||'').localeCompare(b.title||'','zh-TW');
+                if(sortMode==='prio') return (a.prio||2)-(b.prio||2) || new Date(b.created_at)-new Date(a.created_at);
+                return new Date(b.created_at)-new Date(a.created_at);
+            });
             renderCards(filteredItems);
             updateDynamicFilters();
         }
@@ -1045,6 +1120,33 @@
             filterState = { cat: [], country: [], city: [], plat: [], keyword: "" };
             applyFilter();
         }
+
+
+        function renderStats(){
+            const bar=document.getElementById('stats-bar'); if(!bar) return;
+            const cats={}; let want=0,done=0;
+            allItems.forEach(it=>{ cats[it.category]=(cats[it.category]||0)+1; if(it.status==='已完成')done++; else want++; });
+            bar.innerHTML=`<span class="stat-chip">總數 ${allItems.length}</span><span class="stat-chip">想去／想買 ${want}</span><span class="stat-chip">已完成 ${done}</span>`+
+                Object.entries(cats).map(([k,v])=>`<span class="stat-chip">${k} ${v}</span>`).join('');
+        }
+        function openDetail(id){
+            const it=allItems.find(i=>i.id==id); if(!it) return;
+            const rows=[['類別',it.category],['狀態',it.status],['優先順序',it.prio===1?'⭐ 高':it.prio===3?'低':'普通'],
+                ['國家／都市',[it.country,it.city].filter(x=>x&&x!=='-').join(' ')],['平台',it.platform],
+                ['地址',it.location&&!it.location.startsWith('http')?it.location:''],['重點備註',it.feature],['詳細說明',(it.cleanDesc||'').trim()]]
+                .filter(([,v])=>v).map(([k,v])=>`<p style="margin:6px 0;"><b>${k}：</b>${escapeHtml(String(v))}</p>`).join('');
+            document.getElementById('detail-card').innerHTML=
+                `${it.image_url?`<img src="${it.image_url}" onerror="this.style.display='none'">`:''}
+                 <h2 style="margin:12px 0 4px;">${escapeHtml(it.title||'未命名收藏')}</h2>${rows}
+                 <div style="display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;">
+                   ${it.refUrl?`<button class="convex-btn" onclick="window.open('${it.refUrl}','_blank')">開啟連結</button>`:''}
+                   ${it.location?`<button class="convex-btn" onclick="openMapDirect('${escapeHtml(it.location)}','${it.city||''}')">地圖</button>`:''}
+                   <button class="convex-btn" onclick="triggerEdit('${it.id}')">編輯</button>
+                   <button class="convex-btn" onclick="closeDetail()">關閉</button>
+                 </div>`;
+            document.getElementById('detail-overlay').style.display='flex';
+        }
+        function closeDetail(){ document.getElementById('detail-overlay').style.display='none'; }
 
         function renderCards(items) {
             const container = document.getElementById('card-area');
@@ -1074,15 +1176,17 @@
                     </button>` : '';
 
                 const html = `
-                    <div class="card">
-                        <a href="${linkUrl}" target="_blank" class="card-img-wrapper" title="網址">
+                    <div class="card" onclick="openDetail('${item.id}')" style="cursor:pointer;">
+                        <a href="${linkUrl}" target="_blank" class="card-img-wrapper" title="網址" onclick="event.stopPropagation()">
                             ${imgContent}
                         </a>
                         <div class="card-body">
                             ${metaHtml}
                             <div class="card-title">${safeTitle}</div>
+                            <div><span class="status-badge status-${item.status}">${item.status}</span>${item.prio===1?' <span title="高優先">⭐</span>':''}</div>
                             ${safeFeat ? `<div class="card-feature">✨ ${safeFeat}</div>` : ''}
-                            <div class="card-btn-row">
+                            ${item.location && !item.location.startsWith('http') ? `<div class="card-addr">📍 ${escapeHtml(item.location)}</div>` : ''}
+                            <div class="card-btn-row" onclick="event.stopPropagation()">
                                 ${mapBtnHtml}
                                 <button class="btn-mini btn-edit" onclick="triggerEdit('${item.id}')">編輯</button>
                                 <button class="btn-mini btn-del" onclick="deleteItem('${item.id}')">刪除</button>
@@ -1368,6 +1472,7 @@
             markersCluster.addLayer(marker);
         }
     </script>
+<div id="detail-overlay" onclick="if(event.target===this)closeDetail()"><div id="detail-card"></div></div>
 <div id="undo-toast"><span id="undo-msg"></span><button onclick="undoDelete()">復原</button></div>
 </body>
 </html>
